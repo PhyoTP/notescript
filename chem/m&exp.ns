@@ -1,0 +1,45 @@
+Physical Quantities> Mass, Time, Temperature, Volume
+Mass: 's SI Unit is [kg]
+Balance> Beam/ Electronic
+Mass: measured with [Balance]
+Electronic|Balance: accuracy> 0.01g
+Time: 's SI Unit is [s]
+Time: measured with [Stopwatch]
+Stopwatch> Analogue/Digital
+Temperature: 's SI Unit is [K]
+K: [C] + 273
+Temperature: measured with [Thermometer, Data Logger]
+Thermometer> Mercury/ Alcohol
+Thermometer: range> -10C to 110C
+Thermometer: accuracy: 0.5C
+Data Logger: connected to [Temperature Sensor]
+Data Logger: more accurate than [Thermometer]
+Data Logger: can record and save data continously over a period of time
+Volume: 's SI Unit is [m3]
+Liquid: [Volume] is measured with [Measuring Cylinder, Beaker, Burette, Pipette]
+Measuring Cylinder: accuracy> 1cm3
+Measuring Cylinder: more accurate than [Beaker]
+Burette: has [tap]
+Pipette: has [filler]
+Burette: measures ... volumes> variable
+Burette: accuracy> 0.05cm3
+Pipette: measures ... volumes> fixed
+Gas: [Volume] is measured with [Gas Syringe]
+Gas Syringe: capacity> 100cm3
+Gas> Soluble/ Insoluble/ Slightly Soluble
+Gas> Dense/ Light
+Gas Collection Methods> Downward Displacement of Water, Downward Delivery, Upward Delivery
+Downward Displacement of Water: collects [Insoluble|Gas, Slightly Soluble|Gas]
+Downward Delivery: collects [Soluble&Dense|Gas]
+Upward Delivery: collects [Soluble&Light|Gas]
+Insoluble|Gas> Hydrogen,
+Slightly Soluble|Gas> Oxygen, Carbon Dioxide
+Soluble|Gas> Chlorine, Hydrogen Chloride, Sulfur Dioxide, Ammonia
+Dense|Gas> Oxygen, Carbon Dioxide, Chlorine, Hydrogen Chloride, Sulfur Dioxide
+Light|Gas> Hydrogen, Ammonia
+Gas: dried by [Drying Agents]
+Drying Agents> Sulfuric Acid, Calcium Oxide, Calcium Chloride
+Sulfuric Acid: Gases except [Ammonia] [bubbled]
+Calcium Oxide: used for [Ammonia]
+
+

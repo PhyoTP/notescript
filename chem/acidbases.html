@@ -1,0 +1,250 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+             #loadingBar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width: 100%;
+                 height: 600px;
+                 background-color:rgba(200,200,200,0.8);
+                 -webkit-transition: all 0.5s ease;
+                 -moz-transition: all 0.5s ease;
+                 -ms-transition: all 0.5s ease;
+                 -o-transition: all 0.5s ease;
+                 transition: all 0.5s ease;
+                 opacity:1;
+             }
+
+             #bar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width:20px;
+                 height:20px;
+                 margin:auto auto auto auto;
+                 border-radius:11px;
+                 border:2px solid rgba(30,30,30,0.05);
+                 background: rgb(0, 173, 246); /* Old browsers */
+                 box-shadow: 2px 0px 4px rgba(0,0,0,0.4);
+             }
+
+             #border {
+                 position:absolute;
+                 top:10px;
+                 left:10px;
+                 width:500px;
+                 height:23px;
+                 margin:auto auto auto auto;
+                 box-shadow: 0px 0px 4px rgba(0,0,0,0.2);
+                 border-radius:10px;
+             }
+
+             #text {
+                 position:absolute;
+                 top:8px;
+                 left:530px;
+                 width:30px;
+                 height:50px;
+                 margin:auto auto auto auto;
+                 font-size:22px;
+                 color: #000000;
+             }
+
+             div.outerBorder {
+                 position:relative;
+                 top:400px;
+                 width:600px;
+                 height:44px;
+                 margin:auto auto auto auto;
+                 border:8px solid rgba(0,0,0,0.1);
+                 background: rgb(252,252,252); /* Old browsers */
+                 background: -moz-linear-gradient(top,  rgba(252,252,252,1) 0%, rgba(237,237,237,1) 100%); /* FF3.6+ */
+                 background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(252,252,252,1)), color-stop(100%,rgba(237,237,237,1))); /* Chrome,Safari4+ */
+                 background: -webkit-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Chrome10+,Safari5.1+ */
+                 background: -o-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Opera 11.10+ */
+                 background: -ms-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* IE10+ */
+                 background: linear-gradient(to bottom,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* W3C */
+                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfcfc', endColorstr='#ededed',GradientType=0 ); /* IE6-9 */
+                 border-radius:72px;
+                 box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+             }
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+            <div id="loadingBar">
+              <div class="outerBorder">
+                <div id="text">0%</div>
+                <div id="border">
+                  <div id="bar"></div>
+                </div>
+              </div>
+            </div>
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "Acids", "label": "Acids", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Acids\u003eOrganic/ Mineral", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Hydrogen", "label": "Hydrogen", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Acids\u003e Monobasic/ Dibasic", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Acids:flavour\u003e sour", "label": " sour", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Acids: turn [Blue|Litmus Paper] into [Red|Litmus Paper]", "label": "turn [Blue|Litmus Paper] into [Red|Litmus Paper]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Electrical Conducting|Solutions", "label": "Electrical Conducting", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Acids: react with [Reactive|Metals] to form a [Salt] and [Hydrogen] gas", "label": "react with [Reactive|Metals] to form a [Salt] and [Hydrogen] gas", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Acids: react with [Carbonates] to form a [Salt] [Water] and [Carbon Dioxide]", "label": "react with [Carbonates] to form a [Salt] [Water] and [Carbon Dioxide]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Acids: react with [Bases] to form [Salt] and [Water]", "label": "react with [Bases] to form [Salt] and [Water]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Acids\u003e Strong/ Weak", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Organic|Acids", "label": "Organic", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Mineral|Acids", "label": "Mineral", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Organic|Acids\u003e Tartaric Acid, Citric Acid, Lactic Acid", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Mineral|Acids\u003e Hydrochloric Acid, Sulfuric Acid, Nitric Acid", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Tartaric Acid", "label": "Tartaric Acid", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Citric Acid", "label": "Citric Acid", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Lactic Acid", "label": "Lactic Acid", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Hydrochloric Acid", "label": "Hydrochloric Acid", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Sulfuric Acid", "label": "Sulfuric Acid", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Nitric Acid", "label": "Nitric Acid", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Hydrochloric Acid:formula\u003e HCl", "label": " HCl", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Organic|Solvent", "label": "Organic", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Metals", "label": "Metals", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Sulfuric Acid:formula\u003e H2SO4", "label": " H2SO4", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Sulfuric Acid: used as battery acid in cars", "label": "used as battery acid in cars", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Nitric Acid:formula\u003e HNO3", "label": " HNO3", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Monobasic|Acids", "label": "Monobasic", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Dibasic|Acids", "label": "Dibasic", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Monobasic|Acids\u003e Hydrochloric Acid, Nitric Acid", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Blue|Litmus Paper", "label": "Blue", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Red|Litmus Paper", "label": "Red", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Reactive|Metals", "label": "Reactive", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Salt", "label": "Salt", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Salt\u003e Soluble/ Insoluble", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Salt\u003e Nitrate/ Sulfate/ Chloride/ Iodide/ Ethanoate/ Bromide/ Carbonate", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Salt\u003e Ammonium/ Sodium/ Potassium", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Carbonates", "label": "Carbonates", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Water", "label": "Water", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Carbon Dioxide", "label": "Carbon Dioxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Bases", "label": "Bases", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Bases\u003e Metal Oxides, Hydroxides", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Bases\u003e Soluble/ Insoluble", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Solvent", "label": "Solvent", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Solvent\u003e Organic/", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Solvent\u003e Water,", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Metal Oxides", "label": "Metal Oxides", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Hydroxides", "label": "Hydroxides", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Alkalis", "label": "Alkalis", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Soluble|Bases", "label": "Soluble", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Hydroxide", "label": "Hydroxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Alkalis\u003e Sodium Oxide, Sodium Hydroxide, Potassium Hydroxide, Calcium Hydroxide, Ammonia", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Alkalis: warmed with [Ammonium|Salt] produce [Salt], [Water], [Ammonia]", "label": "warmed with [Ammonium|Salt] produce [Salt], [Water], [Ammonia]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Alkalis\u003e Strong/ Weak", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Insoluble|Bases", "label": "Insoluble", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Insoluble|Bases\u003e Calcium Oxide, Iron Oxide, Copper Hydroxide, Zinc Oxide, Magnesium Oxide, Iron Hydroxide", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Calcium Oxide", "label": "Calcium Oxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Iron Oxide", "label": "Iron Oxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Copper Hydroxide", "label": "Copper Hydroxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Zinc Oxide", "label": "Zinc Oxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Magnesium Oxide", "label": "Magnesium Oxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Iron Hydroxide", "label": "Iron Hydroxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Magnesium Oxide: uses\u003e relieves gastric pain, making refractory bricks", "label": " relieves gastric pain, making refractory bricks", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Sodium Oxide", "label": "Sodium Oxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Sodium Hydroxide", "label": "Sodium Hydroxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Potassium Hydroxide", "label": "Potassium Hydroxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Calcium Hydroxide", "label": "Calcium Hydroxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Ammonia", "label": "Ammonia", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Calcium Hydroxide: uses\u003e reduce acidity in soil", "label": " reduce acidity in soil", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Ammonia: turn [Moist|Red|Litmus Paper] into [Blue|Litmus Paper]", "label": "turn [Moist|Red|Litmus Paper] into [Blue|Litmus Paper]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Ammonium|Salt", "label": "Ammonium", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Moist|Red|Litmus Paper", "label": "Moist", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Strong|Acids", "label": "Strong", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Weak|Acids", "label": "Weak", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Strong|Acids: ionise in aqueous solution\u003e completely", "label": " completely", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Strong|Acids\u003e Sulfuric Acid, Hydrochloric Acid, Nitric Acid", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Weak|Acids: ionise in aqueous solution\u003e partially", "label": " partially", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Weak|Acids\u003e Ethanoic Acid,", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Strong|Alkalis", "label": "Strong", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Weak|Alkalis", "label": "Weak", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Ethanoic Acid", "label": "Ethanoic Acid", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Strong|Alkaline", "label": "Strong", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Strong|Alkaline\u003e Sodium Hydroxide,", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Soluble|Salt", "label": "Soluble", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Insoluble|Salt", "label": "Insoluble", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Soluble|Salt\u003e Nitrate|Salt, Ammonium|Salt, Sodium|Salt, Potassium|Salt, Sulfate|Salt, Chloride|Salt", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Insoluble|Salt\u003eCarbonate|Salt,", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Nitrate|Salt", "label": "Nitrate", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Sulfate|Salt", "label": "Sulfate", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Chloride|Salt", "label": "Chloride", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Iodide|Salt", "label": "Iodide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Ethanoate|Salt", "label": "Ethanoate", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Bromide|Salt", "label": "Bromide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Carbonate|Salt", "label": "Carbonate", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Sodium|Salt", "label": "Sodium", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Potassium|Salt", "label": "Potassium", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Insoluble\u0026Sulfate|Salt", "label": "Insoluble\u0026Sulfate", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Insoluble\u0026Sulfate|Salt\u003e Barium Sulfate, Calcium Sulfate, Lead Sulfate", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Barium Sulfate", "label": "Barium Sulfate", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Calcium Sulfate", "label": "Calcium Sulfate", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Lead Sulfate", "label": "Lead Sulfate", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Insoluble\u0026Chloride|Salt", "label": "Insoluble\u0026Chloride", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Insoluble\u0026Chloride|Salt\u003e Silver Chloride, Lead Chloride", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Silver Chloride", "label": "Silver Chloride", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Lead Chloride", "label": "Lead Chloride", "shape": "ellipse", "size": 10}]);
+                  edges = new vis.DataSet([{"arrows": "to", "dashes": true, "from": "Acids", "to": "Acids\u003eOrganic/ Mineral", "width": 1}, {"arrows": "to", "dashes": true, "from": "Acids", "label": "produce ... ions in aqueous solution", "to": "Hydrogen", "width": 1}, {"arrows": "to", "dashes": true, "from": "Acids", "to": "Acids\u003e Monobasic/ Dibasic", "width": 1}, {"arrows": "to", "dashes": true, "from": "Acids", "label": "flavour", "to": "Acids:flavour\u003e sour", "width": 1}, {"arrows": "to", "dashes": true, "from": "Acids", "to": "Acids: turn [Blue|Litmus Paper] into [Red|Litmus Paper]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Acids", "label": "dissolve in water to form ...", "to": "Electrical Conducting|Solutions", "width": 1}, {"arrows": "to", "dashes": true, "from": "Acids", "to": "Acids: react with [Reactive|Metals] to form a [Salt] and [Hydrogen] gas", "width": 1}, {"arrows": "to", "dashes": true, "from": "Acids", "to": "Acids: react with [Carbonates] to form a [Salt] [Water] and [Carbon Dioxide]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Acids", "to": "Acids: react with [Bases] to form [Salt] and [Water]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Acids", "to": "Acids\u003e Strong/ Weak", "width": 1}, {"arrows": "to", "from": "Acids\u003eOrganic/ Mineral", "to": "Organic|Acids", "width": 1}, {"arrows": "to", "from": "Acids\u003eOrganic/ Mineral", "to": "Mineral|Acids", "width": 1}, {"arrows": "to", "dashes": true, "from": "Organic|Acids", "to": "Organic|Acids\u003e Tartaric Acid, Citric Acid, Lactic Acid", "width": 1}, {"arrows": "to", "dashes": true, "from": "Mineral|Acids", "to": "Mineral|Acids\u003e Hydrochloric Acid, Sulfuric Acid, Nitric Acid", "width": 1}, {"arrows": "to", "from": "Organic|Acids\u003e Tartaric Acid, Citric Acid, Lactic Acid", "to": "Tartaric Acid", "width": 1}, {"arrows": "to", "from": "Organic|Acids\u003e Tartaric Acid, Citric Acid, Lactic Acid", "to": "Citric Acid", "width": 1}, {"arrows": "to", "from": "Organic|Acids\u003e Tartaric Acid, Citric Acid, Lactic Acid", "to": "Lactic Acid", "width": 1}, {"arrows": "to", "from": "Mineral|Acids\u003e Hydrochloric Acid, Sulfuric Acid, Nitric Acid", "to": "Hydrochloric Acid", "width": 1}, {"arrows": "to", "from": "Mineral|Acids\u003e Hydrochloric Acid, Sulfuric Acid, Nitric Acid", "to": "Sulfuric Acid", "width": 1}, {"arrows": "to", "from": "Mineral|Acids\u003e Hydrochloric Acid, Sulfuric Acid, Nitric Acid", "to": "Nitric Acid", "width": 1}, {"arrows": "to", "dashes": true, "from": "Hydrochloric Acid", "label": "formula", "to": "Hydrochloric Acid:formula\u003e HCl", "width": 1}, {"arrows": "to", "dashes": true, "from": "Hydrochloric Acid", "label": "cannot ionise when dissolved in ...", "to": "Organic|Solvent", "width": 1}, {"arrows": "to", "dashes": true, "from": "Hydrochloric Acid", "label": "Remove impurities such as rust or scale from ... and aluminium alloys", "to": "Metals", "width": 1}, {"arrows": "to", "dashes": true, "from": "Sulfuric Acid", "label": "formula", "to": "Sulfuric Acid:formula\u003e H2SO4", "width": 1}, {"arrows": "to", "dashes": true, "from": "Sulfuric Acid", "to": "Sulfuric Acid: used as battery acid in cars", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nitric Acid", "label": "formula", "to": "Nitric Acid:formula\u003e HNO3", "width": 1}, {"arrows": "to", "from": "Acids\u003e Monobasic/ Dibasic", "to": "Monobasic|Acids", "width": 1}, {"arrows": "to", "from": "Acids\u003e Monobasic/ Dibasic", "to": "Dibasic|Acids", "width": 1}, {"arrows": "to", "dashes": true, "from": "Monobasic|Acids", "to": "Monobasic|Acids\u003e Hydrochloric Acid, Nitric Acid", "width": 1}, {"arrows": "to", "from": "Monobasic|Acids\u003e Hydrochloric Acid, Nitric Acid", "to": "Hydrochloric Acid", "width": 1}, {"arrows": "to", "from": "Monobasic|Acids\u003e Hydrochloric Acid, Nitric Acid", "to": "Nitric Acid", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: turn [Blue|Litmus Paper] into [Red|Litmus Paper]", "to": "Blue|Litmus Paper", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: turn [Blue|Litmus Paper] into [Red|Litmus Paper]", "to": "Red|Litmus Paper", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Reactive|Metals] to form a [Salt] and [Hydrogen] gas", "to": "Reactive|Metals", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Reactive|Metals] to form a [Salt] and [Hydrogen] gas", "to": "Salt", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Reactive|Metals] to form a [Salt] and [Hydrogen] gas", "to": "Hydrogen", "width": 1}, {"arrows": "to", "dashes": true, "from": "Salt", "to": "Salt\u003e Soluble/ Insoluble", "width": 1}, {"arrows": "to", "dashes": true, "from": "Salt", "to": "Salt\u003e Nitrate/ Sulfate/ Chloride/ Iodide/ Ethanoate/ Bromide/ Carbonate", "width": 1}, {"arrows": "to", "dashes": true, "from": "Salt", "to": "Salt\u003e Ammonium/ Sodium/ Potassium", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Carbonates] to form a [Salt] [Water] and [Carbon Dioxide]", "to": "Carbonates", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Carbonates] to form a [Salt] [Water] and [Carbon Dioxide]", "to": "Salt", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Carbonates] to form a [Salt] [Water] and [Carbon Dioxide]", "to": "Water", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Carbonates] to form a [Salt] [Water] and [Carbon Dioxide]", "to": "Carbon Dioxide", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Bases] to form [Salt] and [Water]", "to": "Bases", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Bases] to form [Salt] and [Water]", "to": "Salt", "width": 1}, {"arrows": "", "dashes": true, "from": "Acids: react with [Bases] to form [Salt] and [Water]", "to": "Water", "width": 1}, {"arrows": "to", "dashes": true, "from": "Bases", "to": "Bases\u003e Metal Oxides, Hydroxides", "width": 1}, {"arrows": "to", "dashes": true, "from": "Bases", "to": "Bases\u003e Soluble/ Insoluble", "width": 1}, {"arrows": "to", "dashes": true, "from": "Solvent", "to": "Solvent\u003e Organic/", "width": 1}, {"arrows": "to", "dashes": true, "from": "Solvent", "to": "Solvent\u003e Water,", "width": 1}, {"arrows": "to", "from": "Solvent\u003e Organic/", "to": "Organic|Solvent", "width": 1}, {"arrows": "to", "from": "Solvent\u003e Water,", "to": "Water", "width": 1}, {"arrows": "to", "from": "Bases\u003e Metal Oxides, Hydroxides", "to": "Metal Oxides", "width": 1}, {"arrows": "to", "from": "Bases\u003e Metal Oxides, Hydroxides", "to": "Hydroxides", "width": 1}, {"arrows": "to", "dashes": true, "from": "Alkalis", "label": "...", "to": "Soluble|Bases", "width": 1}, {"arrows": "to", "dashes": true, "from": "Alkalis", "label": "dissolve in water to produce ... ions", "to": "Hydroxide", "width": 1}, {"arrows": "to", "dashes": true, "from": "Alkalis", "to": "Alkalis\u003e Sodium Oxide, Sodium Hydroxide, Potassium Hydroxide, Calcium Hydroxide, Ammonia", "width": 1}, {"arrows": "to", "dashes": true, "from": "Alkalis", "to": "Alkalis: warmed with [Ammonium|Salt] produce [Salt], [Water], [Ammonia]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Alkalis", "to": "Alkalis\u003e Strong/ Weak", "width": 1}, {"arrows": "to", "from": "Bases\u003e Soluble/ Insoluble", "to": "Soluble|Bases", "width": 1}, {"arrows": "to", "from": "Bases\u003e Soluble/ Insoluble", "to": "Insoluble|Bases", "width": 1}, {"arrows": "to", "dashes": true, "from": "Insoluble|Bases", "to": "Insoluble|Bases\u003e Calcium Oxide, Iron Oxide, Copper Hydroxide, Zinc Oxide, Magnesium Oxide, Iron Hydroxide", "width": 1}, {"arrows": "to", "from": "Insoluble|Bases\u003e Calcium Oxide, Iron Oxide, Copper Hydroxide, Zinc Oxide, Magnesium Oxide, Iron Hydroxide", "to": "Calcium Oxide", "width": 1}, {"arrows": "to", "from": "Insoluble|Bases\u003e Calcium Oxide, Iron Oxide, Copper Hydroxide, Zinc Oxide, Magnesium Oxide, Iron Hydroxide", "to": "Iron Oxide", "width": 1}, {"arrows": "to", "from": "Insoluble|Bases\u003e Calcium Oxide, Iron Oxide, Copper Hydroxide, Zinc Oxide, Magnesium Oxide, Iron Hydroxide", "to": "Copper Hydroxide", "width": 1}, {"arrows": "to", "from": "Insoluble|Bases\u003e Calcium Oxide, Iron Oxide, Copper Hydroxide, Zinc Oxide, Magnesium Oxide, Iron Hydroxide", "to": "Zinc Oxide", "width": 1}, {"arrows": "to", "from": "Insoluble|Bases\u003e Calcium Oxide, Iron Oxide, Copper Hydroxide, Zinc Oxide, Magnesium Oxide, Iron Hydroxide", "to": "Magnesium Oxide", "width": 1}, {"arrows": "to", "from": "Insoluble|Bases\u003e Calcium Oxide, Iron Oxide, Copper Hydroxide, Zinc Oxide, Magnesium Oxide, Iron Hydroxide", "to": "Iron Hydroxide", "width": 1}, {"arrows": "to", "dashes": true, "from": "Magnesium Oxide", "label": "uses", "to": "Magnesium Oxide: uses\u003e relieves gastric pain, making refractory bricks", "width": 1}, {"arrows": "to", "from": "Alkalis\u003e Sodium Oxide, Sodium Hydroxide, Potassium Hydroxide, Calcium Hydroxide, Ammonia", "to": "Sodium Oxide", "width": 1}, {"arrows": "to", "from": "Alkalis\u003e Sodium Oxide, Sodium Hydroxide, Potassium Hydroxide, Calcium Hydroxide, Ammonia", "to": "Sodium Hydroxide", "width": 1}, {"arrows": "to", "from": "Alkalis\u003e Sodium Oxide, Sodium Hydroxide, Potassium Hydroxide, Calcium Hydroxide, Ammonia", "to": "Potassium Hydroxide", "width": 1}, {"arrows": "to", "from": "Alkalis\u003e Sodium Oxide, Sodium Hydroxide, Potassium Hydroxide, Calcium Hydroxide, Ammonia", "to": "Calcium Hydroxide", "width": 1}, {"arrows": "to", "from": "Alkalis\u003e Sodium Oxide, Sodium Hydroxide, Potassium Hydroxide, Calcium Hydroxide, Ammonia", "to": "Ammonia", "width": 1}, {"arrows": "to", "dashes": true, "from": "Calcium Hydroxide", "label": "uses", "to": "Calcium Hydroxide: uses\u003e reduce acidity in soil", "width": 1}, {"arrows": "to", "dashes": true, "from": "Ammonia", "to": "Ammonia: turn [Moist|Red|Litmus Paper] into [Blue|Litmus Paper]", "width": 1}, {"arrows": "", "dashes": true, "from": "Alkalis: warmed with [Ammonium|Salt] produce [Salt], [Water], [Ammonia]", "to": "Ammonium|Salt", "width": 1}, {"arrows": "", "dashes": true, "from": "Alkalis: warmed with [Ammonium|Salt] produce [Salt], [Water], [Ammonia]", "to": "Salt", "width": 1}, {"arrows": "", "dashes": true, "from": "Alkalis: warmed with [Ammonium|Salt] produce [Salt], [Water], [Ammonia]", "to": "Water", "width": 1}, {"arrows": "", "dashes": true, "from": "Alkalis: warmed with [Ammonium|Salt] produce [Salt], [Water], [Ammonia]", "to": "Ammonia", "width": 1}, {"arrows": "", "dashes": true, "from": "Ammonia: turn [Moist|Red|Litmus Paper] into [Blue|Litmus Paper]", "to": "Moist|Red|Litmus Paper", "width": 1}, {"arrows": "", "dashes": true, "from": "Ammonia: turn [Moist|Red|Litmus Paper] into [Blue|Litmus Paper]", "to": "Blue|Litmus Paper", "width": 1}, {"arrows": "to", "from": "Acids\u003e Strong/ Weak", "to": "Strong|Acids", "width": 1}, {"arrows": "to", "from": "Acids\u003e Strong/ Weak", "to": "Weak|Acids", "width": 1}, {"arrows": "to", "dashes": true, "from": "Strong|Acids", "label": "ionise in aqueous solution", "to": "Strong|Acids: ionise in aqueous solution\u003e completely", "width": 1}, {"arrows": "to", "dashes": true, "from": "Strong|Acids", "to": "Strong|Acids\u003e Sulfuric Acid, Hydrochloric Acid, Nitric Acid", "width": 1}, {"arrows": "to", "dashes": true, "from": "Weak|Acids", "label": "ionise in aqueous solution", "to": "Weak|Acids: ionise in aqueous solution\u003e partially", "width": 1}, {"arrows": "to", "dashes": true, "from": "Weak|Acids", "to": "Weak|Acids\u003e Ethanoic Acid,", "width": 1}, {"arrows": "to", "from": "Alkalis\u003e Strong/ Weak", "to": "Strong|Alkalis", "width": 1}, {"arrows": "to", "from": "Alkalis\u003e Strong/ Weak", "to": "Weak|Alkalis", "width": 1}, {"arrows": "to", "from": "Strong|Acids\u003e Sulfuric Acid, Hydrochloric Acid, Nitric Acid", "to": "Sulfuric Acid", "width": 1}, {"arrows": "to", "from": "Strong|Acids\u003e Sulfuric Acid, Hydrochloric Acid, Nitric Acid", "to": "Hydrochloric Acid", "width": 1}, {"arrows": "to", "from": "Strong|Acids\u003e Sulfuric Acid, Hydrochloric Acid, Nitric Acid", "to": "Nitric Acid", "width": 1}, {"arrows": "to", "from": "Weak|Acids\u003e Ethanoic Acid,", "to": "Ethanoic Acid", "width": 1}, {"arrows": "to", "dashes": true, "from": "Strong|Alkaline", "to": "Strong|Alkaline\u003e Sodium Hydroxide,", "width": 1}, {"arrows": "to", "from": "Strong|Alkaline\u003e Sodium Hydroxide,", "to": "Sodium Hydroxide", "width": 1}, {"arrows": "to", "from": "Salt\u003e Soluble/ Insoluble", "to": "Soluble|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Soluble/ Insoluble", "to": "Insoluble|Salt", "width": 1}, {"arrows": "to", "dashes": true, "from": "Soluble|Salt", "to": "Soluble|Salt\u003e Nitrate|Salt, Ammonium|Salt, Sodium|Salt, Potassium|Salt, Sulfate|Salt, Chloride|Salt", "width": 1}, {"arrows": "to", "dashes": true, "from": "Insoluble|Salt", "to": "Insoluble|Salt\u003eCarbonate|Salt,", "width": 1}, {"arrows": "to", "from": "Salt\u003e Nitrate/ Sulfate/ Chloride/ Iodide/ Ethanoate/ Bromide/ Carbonate", "to": "Nitrate|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Nitrate/ Sulfate/ Chloride/ Iodide/ Ethanoate/ Bromide/ Carbonate", "to": "Sulfate|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Nitrate/ Sulfate/ Chloride/ Iodide/ Ethanoate/ Bromide/ Carbonate", "to": "Chloride|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Nitrate/ Sulfate/ Chloride/ Iodide/ Ethanoate/ Bromide/ Carbonate", "to": "Iodide|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Nitrate/ Sulfate/ Chloride/ Iodide/ Ethanoate/ Bromide/ Carbonate", "to": "Ethanoate|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Nitrate/ Sulfate/ Chloride/ Iodide/ Ethanoate/ Bromide/ Carbonate", "to": "Bromide|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Nitrate/ Sulfate/ Chloride/ Iodide/ Ethanoate/ Bromide/ Carbonate", "to": "Carbonate|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Ammonium/ Sodium/ Potassium", "to": "Ammonium|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Ammonium/ Sodium/ Potassium", "to": "Sodium|Salt", "width": 1}, {"arrows": "to", "from": "Salt\u003e Ammonium/ Sodium/ Potassium", "to": "Potassium|Salt", "width": 1}, {"arrows": "to", "from": "Soluble|Salt\u003e Nitrate|Salt, Ammonium|Salt, Sodium|Salt, Potassium|Salt, Sulfate|Salt, Chloride|Salt", "to": "Nitrate|Salt", "width": 1}, {"arrows": "to", "from": "Soluble|Salt\u003e Nitrate|Salt, Ammonium|Salt, Sodium|Salt, Potassium|Salt, Sulfate|Salt, Chloride|Salt", "to": "Ammonium|Salt", "width": 1}, {"arrows": "to", "from": "Soluble|Salt\u003e Nitrate|Salt, Ammonium|Salt, Sodium|Salt, Potassium|Salt, Sulfate|Salt, Chloride|Salt", "to": "Sodium|Salt", "width": 1}, {"arrows": "to", "from": "Soluble|Salt\u003e Nitrate|Salt, Ammonium|Salt, Sodium|Salt, Potassium|Salt, Sulfate|Salt, Chloride|Salt", "to": "Potassium|Salt", "width": 1}, {"arrows": "to", "from": "Soluble|Salt\u003e Nitrate|Salt, Ammonium|Salt, Sodium|Salt, Potassium|Salt, Sulfate|Salt, Chloride|Salt", "to": "Sulfate|Salt", "width": 1}, {"arrows": "to", "from": "Soluble|Salt\u003e Nitrate|Salt, Ammonium|Salt, Sodium|Salt, Potassium|Salt, Sulfate|Salt, Chloride|Salt", "to": "Chloride|Salt", "width": 1}, {"arrows": "to", "from": "Insoluble|Salt\u003eCarbonate|Salt,", "to": "Carbonate|Salt", "width": 1}, {"arrows": "to", "dashes": true, "from": "Insoluble\u0026Sulfate|Salt", "to": "Insoluble\u0026Sulfate|Salt\u003e Barium Sulfate, Calcium Sulfate, Lead Sulfate", "width": 1}, {"arrows": "to", "from": "Insoluble\u0026Sulfate|Salt\u003e Barium Sulfate, Calcium Sulfate, Lead Sulfate", "to": "Barium Sulfate", "width": 1}, {"arrows": "to", "from": "Insoluble\u0026Sulfate|Salt\u003e Barium Sulfate, Calcium Sulfate, Lead Sulfate", "to": "Calcium Sulfate", "width": 1}, {"arrows": "to", "from": "Insoluble\u0026Sulfate|Salt\u003e Barium Sulfate, Calcium Sulfate, Lead Sulfate", "to": "Lead Sulfate", "width": 1}, {"arrows": "to", "dashes": true, "from": "Insoluble\u0026Chloride|Salt", "to": "Insoluble\u0026Chloride|Salt\u003e Silver Chloride, Lead Chloride", "width": 1}, {"arrows": "to", "from": "Insoluble\u0026Chloride|Salt\u003e Silver Chloride, Lead Chloride", "to": "Silver Chloride", "width": 1}, {"arrows": "to", "from": "Insoluble\u0026Chloride|Salt\u003e Silver Chloride, Lead Chloride", "to": "Lead Chloride", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+                      network.on("stabilizationProgress", function(params) {
+                          document.getElementById('loadingBar').removeAttribute("style");
+                          var maxWidth = 496;
+                          var minWidth = 20;
+                          var widthFactor = params.iterations/params.total;
+                          var width = Math.max(minWidth,maxWidth * widthFactor);
+                          document.getElementById('bar').style.width = width + 'px';
+                          document.getElementById('text').innerHTML = Math.round(widthFactor*100) + '%';
+                      });
+                      network.once("stabilizationIterationsDone", function() {
+                          document.getElementById('text').innerHTML = '100%';
+                          document.getElementById('bar').style.width = '496px';
+                          document.getElementById('loadingBar').style.opacity = 0;
+                          // really clean the dom element
+                          setTimeout(function () {document.getElementById('loadingBar').style.display = 'none';}, 500);
+                      });
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

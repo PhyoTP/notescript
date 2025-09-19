@@ -1,0 +1,16 @@
+Filtration: uses [Filter Funnel, Filter Paper]
+Liquid> Water,
+Solid> Soluble/ Insoluble
+Soluble|Solid> Decomposing/
+Decomposing|Soluble|Solid> Sugar, Copper Sulfate, Sodium Carbonate
+Insoluble|Solid> Sand, Chalk Powder, Clay
+Soluble|Solid> Salt
+Crystallisation: heated until [Saturated Solution] and cooled until [Crystals] formed, then [Filtration] and dried between [Filter Paper]
+Solid> Subliming/
+Subliming|Solid> Ammonium Chloride, Iodine
+Substances> Magnetic/ Non-magnetic
+Separation Techniques> 
+    Filtration, Evaporation, Crystallisation, Dissolving, Sublimation, Attraction
+    separates ... from ...: Insoluble|Solid, Liquid / Soluble|Solid, Liquid / Decomposing|Soluble|Solid, Liquid / Insoluble|Solid, Soluble|Solid / Solid, Subliming|Solid / Magnetic|Substances, Non-magnetic|Substances
+
+

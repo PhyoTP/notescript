@@ -1,0 +1,13 @@
+Heart: made of [Chambers]
+Chambers> Ventricle, Atrium
+Valves: prevent backflow of blood
+Ventricle> Left/ Right
+Atrium> Left/ Right
+Valves> Semi-lunar, Atrioventricular
+Atrioventricular|Valves> Bicuspid Valve, Tricuspid Valve
+Tricuspid Valve: separates [Right|Atrium], [Right|Ventricle]
+Bicuspid Valve: separates [Left|Atrium], [Left|Ventricle]
+Semi-lunar|Valves: separates [Ventricle] from [Arteries]
+
+
+

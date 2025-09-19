@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "Physical Quantities", "label": "Physical Quantities", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Physical Quantities\u003e Mass, Time, Temperature, Volume", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Mass", "label": "Mass", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Time", "label": "Time", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Temperature", "label": "Temperature", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Volume", "label": "Volume", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "kg", "label": "kg", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Balance", "label": "Balance", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "s", "label": "s", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Stopwatch", "label": "Stopwatch", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "K", "label": "K", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Temperature: measured with [Thermometer, Data Logger]", "label": "measured with ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "m3", "label": "m3", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Balance\u003e Beam/ Electronic", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Beam|Balance", "label": "Beam", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Electronic|Balance", "label": "Electronic", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Electronic|Balance: accuracy\u003e 0.01g", "label": " 0.01g", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Stopwatch\u003e Analogue/Digital", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Analogue|Stopwatch", "label": "Analogue", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Digital|Stopwatch", "label": "Digital", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "C", "label": "C", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Thermometer", "label": "Thermometer", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Data Logger", "label": "Data Logger", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Thermometer\u003e Mercury/ Alcohol", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Thermometer: range\u003e -10C to 110C", "label": " -10C to 110C", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Thermometer: accuracy: 0.5C", "label": "accuracy", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Temperature Sensor", "label": "Temperature Sensor", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Data Logger: can record and save data continously over a period of time", "label": "can record and save data continously over a period of time", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Mercury|Thermometer", "label": "Mercury", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Alcohol|Thermometer", "label": "Alcohol", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Liquid", "label": "Liquid", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Liquid: [Volume] is measured with [Measuring Cylinder, Beaker, Burette, Pipette]", "label": "[Volume] is measured with [Measuring Cylinder, Beaker, Burette, Pipette]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Measuring Cylinder", "label": "Measuring Cylinder", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Beaker", "label": "Beaker", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Burette", "label": "Burette", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Pipette", "label": "Pipette", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Measuring Cylinder: accuracy\u003e 1cm3", "label": " 1cm3", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "tap", "label": "tap", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Burette: measures ... volumes\u003e variable", "label": " variable", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Burette: accuracy\u003e 0.05cm3", "label": " 0.05cm3", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "filler", "label": "filler", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Pipette: measures ... volumes\u003e fixed", "label": " fixed", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Gas", "label": "Gas", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Gas: [Volume] is measured with [Gas Syringe]", "label": "[Volume] is measured with [Gas Syringe]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Gas\u003e Soluble/ Insoluble/ Slightly Soluble", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Gas\u003e Dense/ Light", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Drying Agents", "label": "Drying Agents", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Gas Syringe", "label": "Gas Syringe", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Gas Syringe: capacity\u003e 100cm3", "label": " 100cm3", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Soluble|Gas", "label": "Soluble", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Insoluble|Gas", "label": "Insoluble", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Slightly Soluble|Gas", "label": "Slightly Soluble", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Soluble|Gas\u003e Chlorine, Hydrogen Chloride, Sulfur Dioxide, Ammonia", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Insoluble|Gas\u003e Hydrogen,", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Slightly Soluble|Gas\u003e Oxygen, Carbon Dioxide", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Dense|Gas", "label": "Dense", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Light|Gas", "label": "Light", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Dense|Gas\u003e Oxygen, Carbon Dioxide, Chlorine, Hydrogen Chloride, Sulfur Dioxide", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Light|Gas\u003e Hydrogen, Ammonia", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Gas Collection Methods", "label": "Gas Collection Methods", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Gas Collection Methods\u003e Downward Displacement of Water, Downward Delivery, Upward Delivery", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Downward Displacement of Water", "label": "Downward Displacement of Water", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Downward Delivery", "label": "Downward Delivery", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Upward Delivery", "label": "Upward Delivery", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Downward Displacement of Water: collects [Insoluble|Gas, Slightly Soluble|Gas]", "label": "collects ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Soluble\u0026Dense|Gas", "label": "Soluble\u0026Dense", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Soluble\u0026Light|Gas", "label": "Soluble\u0026Light", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Hydrogen", "label": "Hydrogen", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Oxygen", "label": "Oxygen", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Carbon Dioxide", "label": "Carbon Dioxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Chlorine", "label": "Chlorine", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Hydrogen Chloride", "label": "Hydrogen Chloride", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Sulfur Dioxide", "label": "Sulfur Dioxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Ammonia", "label": "Ammonia", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Drying Agents\u003e Sulfuric Acid, Calcium Oxide, Calcium Chloride", "label": "examples", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Sulfuric Acid", "label": "Sulfuric Acid", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Calcium Oxide", "label": "Calcium Oxide", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Calcium Chloride", "label": "Calcium Chloride", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Sulfuric Acid: Gases except [Ammonia] [bubbled]", "label": "Gases except [Ammonia] [bubbled]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "bubbled", "label": "bubbled", "shape": "ellipse", "size": 10}]);
+                  edges = new vis.DataSet([{"arrows": "to", "dashes": true, "from": "Physical Quantities", "to": "Physical Quantities\u003e Mass, Time, Temperature, Volume", "width": 1}, {"arrows": "to", "from": "Physical Quantities\u003e Mass, Time, Temperature, Volume", "to": "Mass", "width": 1}, {"arrows": "to", "from": "Physical Quantities\u003e Mass, Time, Temperature, Volume", "to": "Time", "width": 1}, {"arrows": "to", "from": "Physical Quantities\u003e Mass, Time, Temperature, Volume", "to": "Temperature", "width": 1}, {"arrows": "to", "from": "Physical Quantities\u003e Mass, Time, Temperature, Volume", "to": "Volume", "width": 1}, {"arrows": "to", "dashes": true, "from": "Mass", "label": "\u0027s SI Unit is ...", "to": "kg", "width": 1}, {"arrows": "to", "dashes": true, "from": "Mass", "label": "measured with ...", "to": "Balance", "width": 1}, {"arrows": "to", "dashes": true, "from": "Time", "label": "\u0027s SI Unit is ...", "to": "s", "width": 1}, {"arrows": "to", "dashes": true, "from": "Time", "label": "measured with ...", "to": "Stopwatch", "width": 1}, {"arrows": "to", "dashes": true, "from": "Temperature", "label": "\u0027s SI Unit is ...", "to": "K", "width": 1}, {"arrows": "to", "dashes": true, "from": "Temperature", "to": "Temperature: measured with [Thermometer, Data Logger]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Volume", "label": "\u0027s SI Unit is ...", "to": "m3", "width": 1}, {"arrows": "to", "dashes": true, "from": "Balance", "to": "Balance\u003e Beam/ Electronic", "width": 1}, {"arrows": "to", "from": "Balance\u003e Beam/ Electronic", "to": "Beam|Balance", "width": 1}, {"arrows": "to", "from": "Balance\u003e Beam/ Electronic", "to": "Electronic|Balance", "width": 1}, {"arrows": "to", "dashes": true, "from": "Electronic|Balance", "label": "accuracy", "to": "Electronic|Balance: accuracy\u003e 0.01g", "width": 1}, {"arrows": "to", "dashes": true, "from": "Stopwatch", "to": "Stopwatch\u003e Analogue/Digital", "width": 1}, {"arrows": "to", "from": "Stopwatch\u003e Analogue/Digital", "to": "Analogue|Stopwatch", "width": 1}, {"arrows": "to", "from": "Stopwatch\u003e Analogue/Digital", "to": "Digital|Stopwatch", "width": 1}, {"arrows": "to", "dashes": true, "from": "K", "label": "... + 273", "to": "C", "width": 1}, {"arrows": "to", "dashes": true, "from": "Temperature: measured with [Thermometer, Data Logger]", "to": "Thermometer", "width": 1}, {"arrows": "to", "dashes": true, "from": "Temperature: measured with [Thermometer, Data Logger]", "to": "Data Logger", "width": 1}, {"arrows": "to", "dashes": true, "from": "Thermometer", "to": "Thermometer\u003e Mercury/ Alcohol", "width": 1}, {"arrows": "to", "dashes": true, "from": "Thermometer", "label": "range", "to": "Thermometer: range\u003e -10C to 110C", "width": 1}, {"arrows": "to", "dashes": true, "from": "Thermometer", "to": "Thermometer: accuracy: 0.5C", "width": 1}, {"arrows": "to", "dashes": true, "from": "Data Logger", "label": "connected to ...", "to": "Temperature Sensor", "width": 1}, {"arrows": "to", "dashes": true, "from": "Data Logger", "label": "more accurate than ...", "to": "Thermometer", "width": 1}, {"arrows": "to", "dashes": true, "from": "Data Logger", "to": "Data Logger: can record and save data continously over a period of time", "width": 1}, {"arrows": "to", "from": "Thermometer\u003e Mercury/ Alcohol", "to": "Mercury|Thermometer", "width": 1}, {"arrows": "to", "from": "Thermometer\u003e Mercury/ Alcohol", "to": "Alcohol|Thermometer", "width": 1}, {"arrows": "to", "dashes": true, "from": "Liquid", "to": "Liquid: [Volume] is measured with [Measuring Cylinder, Beaker, Burette, Pipette]", "width": 1}, {"arrows": "", "dashes": true, "from": "Liquid: [Volume] is measured with [Measuring Cylinder, Beaker, Burette, Pipette]", "to": "Volume", "width": 1}, {"arrows": "", "dashes": true, "from": "Liquid: [Volume] is measured with [Measuring Cylinder, Beaker, Burette, Pipette]", "to": "Measuring Cylinder", "width": 1}, {"arrows": "", "dashes": true, "from": "Liquid: [Volume] is measured with [Measuring Cylinder, Beaker, Burette, Pipette]", "to": "Beaker", "width": 1}, {"arrows": "", "dashes": true, "from": "Liquid: [Volume] is measured with [Measuring Cylinder, Beaker, Burette, Pipette]", "to": "Burette", "width": 1}, {"arrows": "", "dashes": true, "from": "Liquid: [Volume] is measured with [Measuring Cylinder, Beaker, Burette, Pipette]", "to": "Pipette", "width": 1}, {"arrows": "to", "dashes": true, "from": "Measuring Cylinder", "label": "accuracy", "to": "Measuring Cylinder: accuracy\u003e 1cm3", "width": 1}, {"arrows": "to", "dashes": true, "from": "Measuring Cylinder", "label": "more accurate than ...", "to": "Beaker", "width": 1}, {"arrows": "to", "dashes": true, "from": "Burette", "label": "has ...", "to": "tap", "width": 1}, {"arrows": "to", "dashes": true, "from": "Burette", "label": "measures ... volumes", "to": "Burette: measures ... volumes\u003e variable", "width": 1}, {"arrows": "to", "dashes": true, "from": "Burette", "label": "accuracy", "to": "Burette: accuracy\u003e 0.05cm3", "width": 1}, {"arrows": "to", "dashes": true, "from": "Pipette", "label": "has ...", "to": "filler", "width": 1}, {"arrows": "to", "dashes": true, "from": "Pipette", "label": "measures ... volumes", "to": "Pipette: measures ... volumes\u003e fixed", "width": 1}, {"arrows": "to", "dashes": true, "from": "Gas", "to": "Gas: [Volume] is measured with [Gas Syringe]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Gas", "to": "Gas\u003e Soluble/ Insoluble/ Slightly Soluble", "width": 1}, {"arrows": "to", "dashes": true, "from": "Gas", "to": "Gas\u003e Dense/ Light", "width": 1}, {"arrows": "to", "dashes": true, "from": "Gas", "label": "dried by ...", "to": "Drying Agents", "width": 1}, {"arrows": "", "dashes": true, "from": "Gas: [Volume] is measured with [Gas Syringe]", "to": "Volume", "width": 1}, {"arrows": "", "dashes": true, "from": "Gas: [Volume] is measured with [Gas Syringe]", "to": "Gas Syringe", "width": 1}, {"arrows": "to", "dashes": true, "from": "Gas Syringe", "label": "capacity", "to": "Gas Syringe: capacity\u003e 100cm3", "width": 1}, {"arrows": "to", "from": "Gas\u003e Soluble/ Insoluble/ Slightly Soluble", "to": "Soluble|Gas", "width": 1}, {"arrows": "to", "from": "Gas\u003e Soluble/ Insoluble/ Slightly Soluble", "to": "Insoluble|Gas", "width": 1}, {"arrows": "to", "from": "Gas\u003e Soluble/ Insoluble/ Slightly Soluble", "to": "Slightly Soluble|Gas", "width": 1}, {"arrows": "to", "dashes": true, "from": "Soluble|Gas", "to": "Soluble|Gas\u003e Chlorine, Hydrogen Chloride, Sulfur Dioxide, Ammonia", "width": 1}, {"arrows": "to", "dashes": true, "from": "Insoluble|Gas", "to": "Insoluble|Gas\u003e Hydrogen,", "width": 1}, {"arrows": "to", "dashes": true, "from": "Slightly Soluble|Gas", "to": "Slightly Soluble|Gas\u003e Oxygen, Carbon Dioxide", "width": 1}, {"arrows": "to", "from": "Gas\u003e Dense/ Light", "to": "Dense|Gas", "width": 1}, {"arrows": "to", "from": "Gas\u003e Dense/ Light", "to": "Light|Gas", "width": 1}, {"arrows": "to", "dashes": true, "from": "Dense|Gas", "to": "Dense|Gas\u003e Oxygen, Carbon Dioxide, Chlorine, Hydrogen Chloride, Sulfur Dioxide", "width": 1}, {"arrows": "to", "dashes": true, "from": "Light|Gas", "to": "Light|Gas\u003e Hydrogen, Ammonia", "width": 1}, {"arrows": "to", "dashes": true, "from": "Gas Collection Methods", "to": "Gas Collection Methods\u003e Downward Displacement of Water, Downward Delivery, Upward Delivery", "width": 1}, {"arrows": "to", "from": "Gas Collection Methods\u003e Downward Displacement of Water, Downward Delivery, Upward Delivery", "to": "Downward Displacement of Water", "width": 1}, {"arrows": "to", "from": "Gas Collection Methods\u003e Downward Displacement of Water, Downward Delivery, Upward Delivery", "to": "Downward Delivery", "width": 1}, {"arrows": "to", "from": "Gas Collection Methods\u003e Downward Displacement of Water, Downward Delivery, Upward Delivery", "to": "Upward Delivery", "width": 1}, {"arrows": "to", "dashes": true, "from": "Downward Displacement of Water", "to": "Downward Displacement of Water: collects [Insoluble|Gas, Slightly Soluble|Gas]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Downward Delivery", "label": "collects ...", "to": "Soluble\u0026Dense|Gas", "width": 1}, {"arrows": "to", "dashes": true, "from": "Upward Delivery", "label": "collects ...", "to": "Soluble\u0026Light|Gas", "width": 1}, {"arrows": "to", "dashes": true, "from": "Downward Displacement of Water: collects [Insoluble|Gas, Slightly Soluble|Gas]", "to": "Insoluble|Gas", "width": 1}, {"arrows": "to", "dashes": true, "from": "Downward Displacement of Water: collects [Insoluble|Gas, Slightly Soluble|Gas]", "to": "Slightly Soluble|Gas", "width": 1}, {"arrows": "to", "from": "Insoluble|Gas\u003e Hydrogen,", "to": "Hydrogen", "width": 1}, {"arrows": "to", "from": "Slightly Soluble|Gas\u003e Oxygen, Carbon Dioxide", "to": "Oxygen", "width": 1}, {"arrows": "to", "from": "Slightly Soluble|Gas\u003e Oxygen, Carbon Dioxide", "to": "Carbon Dioxide", "width": 1}, {"arrows": "to", "from": "Soluble|Gas\u003e Chlorine, Hydrogen Chloride, Sulfur Dioxide, Ammonia", "to": "Chlorine", "width": 1}, {"arrows": "to", "from": "Soluble|Gas\u003e Chlorine, Hydrogen Chloride, Sulfur Dioxide, Ammonia", "to": "Hydrogen Chloride", "width": 1}, {"arrows": "to", "from": "Soluble|Gas\u003e Chlorine, Hydrogen Chloride, Sulfur Dioxide, Ammonia", "to": "Sulfur Dioxide", "width": 1}, {"arrows": "to", "from": "Soluble|Gas\u003e Chlorine, Hydrogen Chloride, Sulfur Dioxide, Ammonia", "to": "Ammonia", "width": 1}, {"arrows": "to", "from": "Dense|Gas\u003e Oxygen, Carbon Dioxide, Chlorine, Hydrogen Chloride, Sulfur Dioxide", "to": "Oxygen", "width": 1}, {"arrows": "to", "from": "Dense|Gas\u003e Oxygen, Carbon Dioxide, Chlorine, Hydrogen Chloride, Sulfur Dioxide", "to": "Carbon Dioxide", "width": 1}, {"arrows": "to", "from": "Dense|Gas\u003e Oxygen, Carbon Dioxide, Chlorine, Hydrogen Chloride, Sulfur Dioxide", "to": "Chlorine", "width": 1}, {"arrows": "to", "from": "Dense|Gas\u003e Oxygen, Carbon Dioxide, Chlorine, Hydrogen Chloride, Sulfur Dioxide", "to": "Hydrogen Chloride", "width": 1}, {"arrows": "to", "from": "Dense|Gas\u003e Oxygen, Carbon Dioxide, Chlorine, Hydrogen Chloride, Sulfur Dioxide", "to": "Sulfur Dioxide", "width": 1}, {"arrows": "to", "from": "Light|Gas\u003e Hydrogen, Ammonia", "to": "Hydrogen", "width": 1}, {"arrows": "to", "from": "Light|Gas\u003e Hydrogen, Ammonia", "to": "Ammonia", "width": 1}, {"arrows": "to", "dashes": true, "from": "Drying Agents", "to": "Drying Agents\u003e Sulfuric Acid, Calcium Oxide, Calcium Chloride", "width": 1}, {"arrows": "to", "from": "Drying Agents\u003e Sulfuric Acid, Calcium Oxide, Calcium Chloride", "to": "Sulfuric Acid", "width": 1}, {"arrows": "to", "from": "Drying Agents\u003e Sulfuric Acid, Calcium Oxide, Calcium Chloride", "to": "Calcium Oxide", "width": 1}, {"arrows": "to", "from": "Drying Agents\u003e Sulfuric Acid, Calcium Oxide, Calcium Chloride", "to": "Calcium Chloride", "width": 1}, {"arrows": "to", "dashes": true, "from": "Sulfuric Acid", "to": "Sulfuric Acid: Gases except [Ammonia] [bubbled]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Calcium Oxide", "label": "used for ...", "to": "Ammonia", "width": 1}, {"arrows": "", "dashes": true, "from": "Sulfuric Acid: Gases except [Ammonia] [bubbled]", "to": "Ammonia", "width": 1}, {"arrows": "", "dashes": true, "from": "Sulfuric Acid: Gases except [Ammonia] [bubbled]", "to": "bubbled", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
