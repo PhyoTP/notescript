@@ -1,7 +1,18 @@
-[
-    {
-        "name": "Object",
-        "is_parent": false,
-        "relation": ""
+{
+    "node1": {
+        "_examples": ["node1a","node1b"],
+        "words ... more words ...": [
+            "node2",
+            ["node3","node4"]
+        ],
+        "property": "value",
+        "_types": {
+            "type": { 
+                "unique property": true
+            }
+        }
+    },
+    "node2": { 
+        "words ...": "node1.type"
     }
-]
+}

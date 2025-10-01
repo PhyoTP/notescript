@@ -9,8 +9,10 @@ Crystallisation: heated until [Saturated Solution] and cooled until [Crystals] f
 Solid> Subliming/
 Subliming|Solid> Ammonium Chloride, Iodine
 Substances> Magnetic/ Non-magnetic
-Separation Techniques> 
-    Filtration, Evaporation, Crystallisation, Dissolving, Sublimation, Attraction
-    separates ... from ...: Insoluble|Solid, Liquid / Soluble|Solid, Liquid / Decomposing|Soluble|Solid, Liquid / Insoluble|Solid, Soluble|Solid / Solid, Subliming|Solid / Magnetic|Substances, Non-magnetic|Substances
-
-
+Separation Techniques> Filtration, Evaporation, Crystallisation, Dissolving, Sublimation, Attraction
+Filtration: separates [Insoluble|Solid] from [Liquid]
+Evaporation: separates [Soluble|Solid] from [Liquid]
+Crystallisation: separates [Decomposing|Soluble|Solid] from [Liquid]
+Dissolving: separates [Insoluble|Solid] from [Soluble|Solid]
+Sublimation: separates [Solid] from [Subliming|Solid]
+Attraction: separates [Magnetic|Substances] from [Non-magnetic|Substances]

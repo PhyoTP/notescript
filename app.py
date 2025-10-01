@@ -2,10 +2,49 @@ from pyvis.network import Network
 import networkx as nx
 import re
 import random
+import os
+# from relation import Relator
 
-filename="chem/acidbases"
-with open(filename+".ns") as f:
-    text = f.read() 
+# class Node(Relator):
+#     # child, parent is hierarchy, example, relation
+#     def __mul__(self, other):
+        
+        
+        
+
+
+# class Example(Relator):
+#     # parent is node
+#     # relation is nodes
+#     pass
+
+# class Hierarchy(Relator):
+#     # parent is node
+#     # relation is nodes
+#     pass
+
+# class Relation(Relator):
+#     # child is function
+#     # relation is nodes
+#     pass
+
+# acid = Node("Acid")
+filename="bio/"
+
+lines = []
+def load_file(name):
+    with open(name+".ns") as f:
+        text = f.read() 
+        return text.splitlines()
+if filename[-1] == "/":
+    for i in os.listdir(filename):
+        if i.endswith(".ns"):
+            lines += load_file(filename+i[:-3])
+else:
+    lines += load_file(filename)
+
+def make_graph():
+    
     G = nx.DiGraph()
     def add_node(name):
         short = name.split("|")[0].strip()
@@ -14,7 +53,7 @@ with open(filename+".ns") as f:
 
 
 
-    for i in text.splitlines():
+    for i in lines:
         if ":" in i:
             name = i.split(":")[0].strip()
             value = i.split(":")[1].strip()
@@ -50,7 +89,6 @@ with open(filename+".ns") as f:
                     G.add_node(i, label=value, shape="box")# multiple connections
                     G.add_edge(name, i, dashes=True)
                     for j in values:
-                        print(j.strip())
                         add_node(j.strip())
                         G.add_edge(i, j.strip(), arrows="", dashes=True)
         elif ">" in i:
@@ -58,12 +96,10 @@ with open(filename+".ns") as f:
             value = i.split(">")[1]
             add_node(name.strip())
             if "," in value:
-                G.add_node(i, label="examples", shape="box")
-                G.add_edge(name.strip(), i, dashes=True)
                 for j in value.split(","):
                     if j != "":
                         add_node(j.strip())
-                        G.add_edge(i, j.strip())
+                        G.add_edge(name.strip(), j.strip())
 
             elif "/" in value:
                 nodes = [j.strip() + "|" + name for j in value.split("/")]
@@ -77,93 +113,102 @@ with open(filename+".ns") as f:
                 for node in nodes:
                     if node[0] != "|":
                         G.add_edge(i, node)
-def make_graph():
+
     net = Network(directed=True)
     net.from_nx(G)
     net.show(filename+".html",notebook=False)
 
 def test(shuffled=True):
-    edges = list(G.edges(data=True))
     if shuffled:
-        random.shuffle(edges)
-    for edge in edges:
-        print(edge)
-        if "/" in edge[0] or "," in edge[1]:
-            continue
-        if "," in edge[0]:
-            group = edge[0].split(">")[0].strip()
-            question = edge[1]
-            inp = input(question + " is a type of: ")
-            if inp.strip().lower() in [i.strip().lower() for i in group.split(",")]:
-                print("Correct!")
-            else:
-                print("Wrong! Correct answer is one of: " + group)
-            continue
-        if "/" in edge[1]:
-            group = edge[0]
-            answers = edge[1].split(">")[1].strip().split("/")
-            inp = input(group + " has types: ")
-            inp = [i.strip().lower() for i in inp.split("/")]
-            correct = True
-            for answer in answers:
-                if answer.strip().lower() not in inp:
-                    correct = False
-                else:
-                    inp.remove(answer.strip().lower())
-            if correct:
-                if len(inp) > 0:
-                    print("Wrong! Extra incorrect answers: " + ", ".join(inp))
-                else:
-                    print("Correct!")
-            else:
-                print("Wrong! Correct answers are: " + ", ".join(answers))
-            continue
-        if ":" in edge[1]:
-            if ">" in edge[1]:
-                question = edge[1].split(">")[0].strip()
-                answer = edge[1].split(">")[1].strip()
-                inp = input("'s ".join(question.split(":")) + " is: ")
-                if inp.strip().lower() == answer.strip().lower():
+        random.shuffle(lines)
+    for i in lines:
+        if ":" in i:
+            name = i.split(":")[0].strip()
+            value = i.split(":")[1].strip()
+            
+            if ">" in value:
+                values = value.split(">")
+                inp = input(f"What is {name} {values[0]}? ")
+                if inp.strip() == values[1].strip():
                     print("Correct!")
                 else:
-                    print("Wrong! Correct answer is: " + answer)
-                continue
-            elif "[" in edge[1]:
-                if "arrows" in edge[2]:
-                    inp = input(edge[1].replace(":","").replace(edge[0],"..."))
-                    if inp.strip().lower() == edge[0].strip().lower():
+                    print(f"Wrong! The answer is {values[1].strip()}")
+            else:
+                values = re.findall(r"\[[^\]]+\]",value)
+                if len(values) == 0:
+                    inp = input(f"What is {name}? ")
+                    if inp.strip() == value.strip():
                         print("Correct!")
                     else:
-                        print("Wrong! Correct answer is: " + edge[0])
-                    continue
+                        print(f"Wrong! The answer is {value.strip()}")
+                elif len(values) == 1:
+                    values = values[0].split(",")
+                    if len(values) == 1:
+                        inp = input(f"{name} {re.sub(r'\[[^\]]+\]', '...', value)}? ")
+                        if inp.strip() == values[0][1:-1].strip():
+                            print("Correct!")
+                        else:
+                            print(f"Wrong! The answer is {values[0][1:-1]}")
+                    else:
+                        inp = input(f"List {name} {re.sub(r'\[[^\]]+\]', '...', value)} (separate by commas): ")
+                        answers = [v.strip(" []") for v in values]
+                        given = [v.strip() for v in inp.split(",")]
+                        correct = True
+                        for v in given:
+                            if v not in answers:
+                                correct = False
+                            else:
+                                answers.remove(v)
+                        if correct and len(answers) == 0:
+                            print("Correct!")
+                        else:
+                            print(f"Wrong! The answers are {', '.join(answers)}")
                 else:
-                    value = edge[1].split(":")[1].strip()
-                    question = "...".join(re.split(r"\[[^\]]+\]",value))
-                    answers = re.findall(r"\[[^\]]+\]",value)
-                    answers = [i[1:-1].strip().lower() for i in answers]
-                    inp = input(edge[0] + " " + question)
-                    inp = [i.strip().lower() for i in inp.split(",")]
-                    if answers == inp:
+                    question = random.choice(values)
+                    inp = input(f"{name} {value.replace(question, '...').strip(' []')}? ")
+                    questions = question.strip(" []").split(",")
+                    given = [v.strip() for v in inp.split(",")]
+                    correct = True
+                    for v in given:
+                        if v not in questions:
+                            correct = False
+                        else:
+                            questions.remove(v)
+                    if correct and len(questions) == 0:
                         print("Correct!")
                     else:
-                        print("Wrong! Correct answers are: " + ", ".join(answers))
-                    continue
-            else:
-                answer = edge[1].split(":")[1].strip()
-                inp = input(edge[0] + " is: ")
-                if inp.strip().lower() == answer.strip().lower():
+                        print(f"Wrong! The answers are {', '.join(questions)}")
+                    
+                    
+        elif ">" in i:
+            name = i.split(">")[0]
+            value = i.split(">")[1]
+            if "," in value:
+                values = value.split(",")
+                if "" in values:
+                    del values[-1]
+                inp = input(f"{", ".join(values).strip()} are examples of? ")
+                if inp.strip() == name.strip():
                     print("Correct!")
                 else:
-                    print("Wrong! Correct answer is: " + answer)
-                continue
-        if "label" in edge[2]:
-            inp = input(edge[0] + " " + edge[2].get("label",""))
-            if inp.strip().lower() == edge[1].strip().lower():
-                print("Correct!")
-            else:
-                print("Wrong! Correct answer is: " + edge[1])
-            continue
-# test()
-# for i in list(G.edges(data=True)):
-#     print(i)
-make_graph()
+                    print(f"Wrong! The answer is {name}")
+
+            elif "/" in value:
+                values = value.split("/")
+                random.shuffle(values)
+                inp = input(f"{name} can be {values[0].strip()},... ")
+                del values[0]
+                answers = [v.strip() for v in values]
+                given = [v.strip() for v in inp.split(",")]
+                correct = True
+                for v in given:
+                    if v not in answers:
+                        correct = False
+                    else:
+                        answers.remove(v)
+                if correct and len(answers) == 0:
+                    print("Correct!")
+                else:
+                    print(f"Wrong! The answers are {', '.join(values)}")
+                
+test(shuffled=True)

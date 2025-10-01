@@ -1,84 +1,90 @@
 Biological Molecules> Proteins, Nucleic Acids, Carbohydrates, Fats
-Proteins: made of> Polypeptides
-Peptides> Polypeptides
-Peptides: made of> Amino Acids
-Amino Acids: link together by> Peptide Bonds
+Proteins: made of [Polypeptides] held in place by [Hydrogen] bonds
+Peptides> Polypeptides, Dipeptides, Monopeptides
+Peptides: made of [Amino Acids]
+Amino Acids: link together by [Peptide Bond]
+Amino Acids: made of [Amine Group, Carboxyl Group, Side Chain]
+Peptide Bond: between [Amine Group, Carboxyl Group]
 Proteins> Enzymes, Antibodies, Hormones
-Enzymes: biological catalysts
-Proteins: breaks down to> Carbon, Hydrogen, Oxygen, Nitrogen
-Enzymes > Digestive Enzymes
-Digestive Enzymes > Carbohydrase, Protease, Lipase
-Carbohydrase > Amylase, Maltase, Lactase, Sucrase
-Amylase: produced in> Saliva, Pancreas
-Amylase: found in> Mouth, Duodenum
-Amylase: break down> Starch
-Maltase: break down> Maltose
-Lactase: break down> Lactose
-Sucrase: break down> Sucrose
-Protease> Pepsin, Trypsin, Chymotrypsin, Peptidase
-Pepsin: break down> Proteins
-Peptidase: break down> Peptides
+Enzymes: function> biological catalysts
+Proteins: breaks down to [Carbon, Hydrogen, Oxygen, Nitrogen]
+
                        
 Carbohydrates> Monosaccharides, Disaccharides, Polysaccharides
-Monosaccharides> Glucose, Fructose, Galactose
+Monosaccharides> Glucose, Fructose, Galactose, Ribose
 Disaccharides> Sucrose, Lactose, Maltose
 Polysaccharides> Starch, Glycogen, Cellulose
-Monosaccharides: link together by> Glycosidic Bonds
-Disaccharides: made of> Monosaccharides
-Polysaccharides: made of> Monosaccharides
-Monosaccharides: single
-Disaccharides: double
-Polysaccharides: complex
-Carbohydrates: short-term energy
-Carbohydrates: breaks down to> Carbon, Hydrogen, Oxygen
-Glucose: main energy source
-Fructose: fruit sugar
-Lactose: milk sugar
-Maltose: malt sugar
-Sucrose: table sugar
-Starch: energy storage in plants
-Glycogen: energy storage in animals
-Cellulose: structural component in plants
-Glycogen: stored in> Liver
-Lactose: made of> Glucose, Galactose
-Sucrose: made of> Glucose, Fructose
-Maltose: made of> Glucose
+Monosaccharides: link together by [Glycosidic Bonds]
+Disaccharides: made of [Monosaccharides]
+Polysaccharides: made of [Monosaccharides]
+Monosaccharides: number> single
+Disaccharides: number> double
+Polysaccharides: number> complex
+Carbohydrates: function [short-term energy]
+Carbohydrates: breaks down to [Carbon, Hydrogen, Oxygen]
+Glucose: function> main energy source
+Fructose: function> fruit sugar
+Lactose: function> milk sugar
+Maltose: function> malt sugar
+Sucrose: function> table sugar
+Starch: function> energy storage in plants
+Glycogen: function> energy storage in animals
+Cellulose: function> structural component in plants
+Glycogen: stored in [Liver]
+Lactose: made of [Glucose, Galactose]
+Sucrose: made of [Glucose, Fructose]
+Maltose: made of [Glucose]
+Ribose: used in production of [Nucleic Acids]
+Carbohydrates> Reducing/ Non-Reducing
+Reducing|Carbohydrates> Monosaccharides, Lactose, Maltose
+Non-Reducing|Carbohydrates> Sucrose, Polysaccharides
                        
-Fats: long-term energy, insulation, protection
-Fats: more energy than> Carbohydrates
-Fats: made of> Glycerol, Fatty Acids
+Fats:function> long-term energy, insulation, protection
+Fats: more energy than [Carbohydrates]
+Fats: made of [Glycerol, Fatty Acids]
 Fats> Triglycerides, Phospholipids, Steroids
-Fats: can be> Saturated, Unsaturated
-Fatty Acids: double bonds> Unsaturated
-Fatty Acids: no double bonds> Saturated
-Fatty Acids: hydrophillic
-Glycerol: hydrophobic
-Fats: Amphipathic
-Fats: breaks down to> Carbon, Hydrogen, Oxygen
-Saturated: straight
-Unsaturated: bent
+Fats> Saturated/ Unsaturated
+Unsaturated|Fats:double bonds> (o)
+Saturated|Fats:double bonds> (x)
+Fatty Acids: hydrophobic
+Glycerol: hydrophillic
+Fats: breaks down to [Carbon, Hydrogen, Oxygen]
+Saturated|Fats: straight
+Unsaturated|Fats: bent
                        
 Nucleic Acids> DNA, RNA
-Nucleic Acids: made of> Nucleotides
-Nucleotides: made of> Monosaccharides, Phosphate Group, Nitrogenous Bases
-DNA: double stranded
-RNA: single stranded
-DNA: deoxyribose
-RNA: ribose
-DNA: stores genetic information
-RNA: turns genetic information into proteins
+Nucleic Acids: made of [Nucleotides]
+Nucleotides: made of [Monosaccharides, Phosphate Group, Nitrogenous Bases]
+DNA: strands> double
+RNA: strands> single
+DNA: type>deoxyribose
+RNA: type>ribose
+DNA: function>stores genetic information
+RNA: function>turns genetic information into proteins
 Nitrogenous Bases> Adenine, Thymine, Cytosine, Guanine, Uracil
-DNA: bases> Adenine, Thymine, Cytosine, Guanine
-RNA: bases> Adenine, Uracil, Cytosine, Guanine
-Adenine: pairs with> Thymine, Uracil
-Cytosine: pairs with> Guanine
+DNA: [Nitrogenous Bases] are [Adenine, Thymine, Cytosine, Guanine]
+RNA: [Nitrogenous Bases] are [Adenine, Uracil, Cytosine, Guanine]
+Adenine: pairs with [Thymine, Uracil]
+Cytosine: pairs with [Guanine]
 Food Tests> Benedict's Test, Iodine Test, Biuret Test, Ethanol Emulsion Test
-Benedict's Test: tests for> Reducing Sugars
-Reducing Sugars: Glucose, Fructose, Galactose
-Iodine Test: tests for> Starch
-Biuret Test: tests for> Proteins
-Ethanol Emulsion Test: tests for> Fats
-Benedict's Test: blue to brick red
-Iodine Test: yellow to blue-black
-Biuret Test: blue to purple
-Ethanol Emulsion Test: clear to cloudy white
+Benedict's Test: tests for [Reducing|Carbohydrates]
+Reducing Sugars> Glucose, Fructose, Galactose
+Iodine Test: tests for [Starch]
+Biuret Test: tests for [Proteins]
+Ethanol Emulsion Test: tests for [Fats]
+Benedict's Test: none> blue
+Benedict's Test: present> red
+Iodine Test: none> yellow-orange
+Iodine Test: present> blue-black
+Biuret Test: none> blue
+Biuret Test: present> purple
+Ethanol Emulsion Test: none> clear
+Ethanol Emulsion Test: present> cloudy white
+
+Polymers> Polypeptides, Polysaccharides
+Monomers> Monopeptides, Monosaccharides
+Condensation: [Monomers] into [Polymers] 
+Hydrolysis: [Polymers] into [Monomers]
+
+Chitin: made of [Glucose, Amino Acids]
+Chitin: function> exoskeleton

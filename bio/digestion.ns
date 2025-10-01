@@ -1,0 +1,26 @@
+Enzymes > Digestive/
+Digestive|Enzymes > Carbohydrase, Protease, Lipase
+Carbohydrase > Amylase, Disaccharidases
+Disaccharidases> Maltase, Lactase, Sucrase
+Amylase: produced in [Salivary Glands, Pancreas]
+Amylase: found in [Mouth, Duodenum]
+Amylase: break down [Starch]
+Maltase: break down [Maltose]
+Lactase: break down [Lactose]
+Sucrase: break down [Sucrose]
+Protease> Pepsin, Trypsin, Chymotrypsin, Peptidase
+Pepsin: break down [Proteins]
+Pepsin: found in [Stomach]
+Peptidase: break down [Peptides]
+Peptidase: found in [Duodenum, Jejunum]
+Trypsin: found in [Duodenum]
+Organs> Alimentary/Respiratory
+Alimentary|Organs> Mouth, Oesophagus, Stomach, Small Intestine, Colon, Accessory Organs
+Accessory Organs> Liver, Salivary Glands, Gallbladder, Pancreas
+Liver: produces [Bile]
+Gallbladder: stores and secretes [Bile]
+Pancreas: secretes [Bicarbonate]
+Lipase: break down [Fats]
+Lipase: found in [Duodenum, Jejunum]
+Small Intestine: made of [Duodenum, Jejunum, Ilieum]
+Disaccharidases: found in [Duodenum, Jejunum]

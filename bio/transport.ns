@@ -1,13 +1,45 @@
 Heart: made of [Chambers]
 Chambers> Ventricle, Atrium
-Valves: prevent backflow of blood
+Valves: prevent backflow of [Blood]
 Ventricle> Left/ Right
 Atrium> Left/ Right
-Valves> Semi-lunar, Atrioventricular
+Valves> Semi-lunar/ Atrioventricular
 Atrioventricular|Valves> Bicuspid Valve, Tricuspid Valve
 Tricuspid Valve: separates [Right|Atrium], [Right|Ventricle]
 Bicuspid Valve: separates [Left|Atrium], [Left|Ventricle]
 Semi-lunar|Valves: separates [Ventricle] from [Arteries]
+Atrioventricular|Valves: separates [Atrium] from [Ventricle]
 
+Blood: made of [Plasma, RBC, WBC, Platelets]
+Plasma: made of [Water, Fibrinogen, Prothrombin, Antibodies, Mineral Salts, Glucose, Amino Acids, Fats, Urea, Uric Acid, Creatine, Hormones]
+RBC: produced in [Bone Marrow]
+RBC: destroyed in [Spleen]
+RBC: transport [Oxygen] using [Haemoglobin]
+RBC: has no [Nucleus]
+RBC: shape> biconcave
+RBC: adaptation> elastic
+WBC: larger than [RBC]
+WBC: produced in [Bone Marrow]
+WBC: destroyed in [Spleen]
+WBC: shape> irregular
+WBC: has [Nucleus]
+WBC> Lymphocytes, Phagocytes
+Lymphocytes: nucleus> large, round
+Lymphocytes: small amount of [Cytoplasm]
+Lymphocytes: produce [Antibodies]
+Phagocytes: nucleus> lobed
+Phagocytes: ingests [Foreign Particles]
+Antibodies: destroy [Bacteria]
+Antibodies: clump [Bacteria] together to be engulfed by [Phagocytes]
+Antibodies: neutralise [Toxins] produced by [Bacteria]
+Pus: formed by dead [Phagocytes, Bacteria]
+Platelets: fragments of [Cytoplasm]
 
+Protein> Antigens,
+Antibodies:bind to specific [Antigens] which causes [Clumping]
+Blood: when exposed to air [Clotting]
+Clotting: damaged tissue releases [Thrombokinase]
+Thrombokinase: converts [Prothrombin] to [Thrombin] using [Calcium]
+Thrombin: converts [Fibrinogen] to [Fibrin Threads] using [Vitamin K]
+Fibrin Threads: Entangle [Blood]
 

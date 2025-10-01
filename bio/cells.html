@@ -1,0 +1,250 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+             #loadingBar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width: 100%;
+                 height: 600px;
+                 background-color:rgba(200,200,200,0.8);
+                 -webkit-transition: all 0.5s ease;
+                 -moz-transition: all 0.5s ease;
+                 -ms-transition: all 0.5s ease;
+                 -o-transition: all 0.5s ease;
+                 transition: all 0.5s ease;
+                 opacity:1;
+             }
+
+             #bar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width:20px;
+                 height:20px;
+                 margin:auto auto auto auto;
+                 border-radius:11px;
+                 border:2px solid rgba(30,30,30,0.05);
+                 background: rgb(0, 173, 246); /* Old browsers */
+                 box-shadow: 2px 0px 4px rgba(0,0,0,0.4);
+             }
+
+             #border {
+                 position:absolute;
+                 top:10px;
+                 left:10px;
+                 width:500px;
+                 height:23px;
+                 margin:auto auto auto auto;
+                 box-shadow: 0px 0px 4px rgba(0,0,0,0.2);
+                 border-radius:10px;
+             }
+
+             #text {
+                 position:absolute;
+                 top:8px;
+                 left:530px;
+                 width:30px;
+                 height:50px;
+                 margin:auto auto auto auto;
+                 font-size:22px;
+                 color: #000000;
+             }
+
+             div.outerBorder {
+                 position:relative;
+                 top:400px;
+                 width:600px;
+                 height:44px;
+                 margin:auto auto auto auto;
+                 border:8px solid rgba(0,0,0,0.1);
+                 background: rgb(252,252,252); /* Old browsers */
+                 background: -moz-linear-gradient(top,  rgba(252,252,252,1) 0%, rgba(237,237,237,1) 100%); /* FF3.6+ */
+                 background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(252,252,252,1)), color-stop(100%,rgba(237,237,237,1))); /* Chrome,Safari4+ */
+                 background: -webkit-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Chrome10+,Safari5.1+ */
+                 background: -o-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Opera 11.10+ */
+                 background: -ms-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* IE10+ */
+                 background: linear-gradient(to bottom,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* W3C */
+                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfcfc', endColorstr='#ededed',GradientType=0 ); /* IE6-9 */
+                 border-radius:72px;
+                 box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+             }
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+            <div id="loadingBar">
+              <div class="outerBorder">
+                <div id="text">0%</div>
+                <div id="border">
+                  <div id="bar"></div>
+                </div>
+              </div>
+            </div>
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "Microscope", "label": "Microscope", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Microscope\u003e Light/ Electron", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Cells", "label": "Cells", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Light|Microscope", "label": "Light", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Electron|Microscope", "label": "Electron", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Refraction", "label": "Refraction", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Electron|Microscope\u003e Scanning/ Transmission", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Scanning|Electron|Microscope", "label": "Scanning", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Transmission|Electron|Microscope", "label": "Transmission", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Scanning|Electron|Microscope: studies\u003e surface", "label": " surface", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Scanning|Electron|Microscope: dimensions\u003e 3", "label": " 3", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Transmission|Electron|Microscope: studies\u003e internal structure", "label": " internal structure", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Transmission|Electron|Microscope: dimensions\u003e 2", "label": " 2", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Cells\u003e Eukaryotic/ Prokaryotic", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Cells: made of [DNA, Ribosomes, Cytoplasm, Cell Membrane]", "label": "made of ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Plant", "label": "Plant", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Animal", "label": "Animal", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Eukaryotic|Cells", "label": "Eukaryotic", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Prokaryotic|Cells", "label": "Prokaryotic", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Nucleus", "label": "Nucleus", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Nucleoid Region", "label": "Nucleoid Region", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "DNA", "label": "DNA", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Ribosomes", "label": "Ribosomes", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cytoplasm", "label": "Cytoplasm", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cell Membrane", "label": "Cell Membrane", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Free", "label": "Free", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Bound", "label": "Bound", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Proteins", "label": "Proteins", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cytoplasm: contains [Organelles, Cytosol] ", "label": "contains ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Cell Membrane: function\u003e control entry and exit of substances", "label": " control entry and exit of substances", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Cell Membrane: made of [Phospholipids, Integral|Proteins, Peripheral|Proteins, Cholesterol]", "label": "made of ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Nucleus: made of [Nuclear Envelope, Nucleolus, Nucleoplasm, Chromatin]", "label": "made of ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Nucleus:function\u003econtrol cell activities", "label": "control cell activities", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Organelles", "label": "Organelles", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "ER", "label": "ER", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Golgi Apparatus", "label": "Golgi Apparatus", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Lysosomes", "label": "Lysosomes", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Mitochondria", "label": "Mitochondria", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Chloroplasts", "label": "Chloroplasts", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Vacuoles", "label": "Vacuoles", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Centrioles", "label": "Centrioles", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "ER\u003e Rough/ Smooth", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Golgi Apparatus: modifies, packages and redistributes [Proteins, Fats]", "label": "modifies, packages and redistributes ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Lysosomes: function\u003e digest materials and worn-out cell parts", "label": " digest materials and worn-out cell parts", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Mitochondria: site of [Aerobic|Respiration] and [ATP] production", "label": "site of [Aerobic|Respiration] and [ATP] production", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Chloroplasts: site of [Photosynthesis], contain [Chlorophyll, DNA, Ribosomes]", "label": "site of [Photosynthesis], contain [Chlorophyll, DNA, Ribosomes]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Vacuoles: function\u003e store food or waste", "label": " store food or waste", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Centrioles: organise [Spindle Fibres] during [Cell Division]", "label": "organise [Spindle Fibres] during [Cell Division]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Nuclear Envelope", "label": "Nuclear Envelope", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Nucleolus", "label": "Nucleolus", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Nucleoplasm", "label": "Nucleoplasm", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Chromatin", "label": "Chromatin", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Nuclear Pores", "label": "Nuclear Pores", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Nucleolus: site of [rRNA] synthesis and [Ribosomes] assembly", "label": "site of [rRNA] synthesis and [Ribosomes] assembly", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Chromatin: condenses into [Chromosomes] during [Cell Division]", "label": "condenses into [Chromosomes] during [Cell Division]", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "rRNA", "label": "rRNA", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "RNA", "label": "RNA", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "mRNA", "label": "mRNA", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Chromosomes", "label": "Chromosomes", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cell Division", "label": "Cell Division", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cytosol", "label": "Cytosol", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cytosol: contains [Dissolved Ions, Molecules, Enzymes]", "label": "contains ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Dissolved Ions", "label": "Dissolved Ions", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Molecules", "label": "Molecules", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Enzymes", "label": "Enzymes", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cytoskeleton", "label": "Cytoskeleton", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cytoskeleton: function\u003e provides structure, shape, movement", "label": " provides structure, shape, movement", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Proteins\u003e Integral/ Peripheral", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Integral|Proteins", "label": "Integral", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Peripheral|Proteins", "label": "Peripheral", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Integral|Proteins: location\u003e in membrane", "label": " in membrane", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Channels", "label": "Channels", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Pumps", "label": "Pumps", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Peripheral|Proteins: location\u003e on membrane", "label": " on membrane", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Phospholipids", "label": "Phospholipids", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cholesterol", "label": "Cholesterol", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Rough|ER", "label": "Rough", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Smooth|ER", "label": "Smooth", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Transport|Vesicles", "label": "Transport", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Rough|ER: structure\u003e flattened sacs", "label": " flattened sacs", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Fats", "label": "Fats", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Smooth|ER: function\u003e detoxifies", "label": " detoxifies", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Calcium", "label": "Calcium", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Smooth|ER: structure\u003e tubular", "label": " tubular", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Aerobic|Respiration", "label": "Aerobic", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "ATP", "label": "ATP", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Vesicles", "label": "Vesicles", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Vesicles\u003e Transport/ Secretory/ Endocytic", "label": "types", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Peroxisomes", "label": "Peroxisomes", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Secretory|Vesicles", "label": "Secretory", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Endocytic|Vesicles", "label": "Endocytic", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Fatty Acids", "label": "Fatty Acids", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Peroxisomes: function\u003e detoxifies", "label": " detoxifies", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Plant|Vacuoles", "label": "Plant", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Plant|Vacuoles: function\u003e maintain turgor pressure", "label": " maintain turgor pressure", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Plant|Cells", "label": "Plant", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Plant|Cells: have [Plant|Vacuoles, Cell Wall, Chloroplasts]", "label": "have ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Cell Wall", "label": "Cell Wall", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Cell Wall: function\u003e provide structural support", "label": " provide structural support", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Animal|Cells", "label": "Animal", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Animal|Cells: have [Animal|Vacuoles, Centrioles]", "label": "have ...", "shape": "box", "size": 10}, {"color": "#97c2fc", "id": "Animal|Vacuoles", "label": "Animal", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Spindle Fibres", "label": "Spindle Fibres", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Photosynthesis", "label": "Photosynthesis", "shape": "ellipse", "size": 10}, {"color": "#97c2fc", "id": "Chlorophyll", "label": "Chlorophyll", "shape": "ellipse", "size": 10}]);
+                  edges = new vis.DataSet([{"arrows": "to", "dashes": true, "from": "Microscope", "to": "Microscope\u003e Light/ Electron", "width": 1}, {"arrows": "to", "dashes": true, "from": "Microscope", "label": "visualises ...", "to": "Cells", "width": 1}, {"arrows": "to", "from": "Microscope\u003e Light/ Electron", "to": "Light|Microscope", "width": 1}, {"arrows": "to", "from": "Microscope\u003e Light/ Electron", "to": "Electron|Microscope", "width": 1}, {"arrows": "to", "dashes": true, "from": "Light|Microscope", "label": "lenses magnify by ...", "to": "Refraction", "width": 1}, {"arrows": "to", "dashes": true, "from": "Electron|Microscope", "to": "Electron|Microscope\u003e Scanning/ Transmission", "width": 1}, {"arrows": "to", "from": "Electron|Microscope\u003e Scanning/ Transmission", "to": "Scanning|Electron|Microscope", "width": 1}, {"arrows": "to", "from": "Electron|Microscope\u003e Scanning/ Transmission", "to": "Transmission|Electron|Microscope", "width": 1}, {"arrows": "to", "dashes": true, "from": "Scanning|Electron|Microscope", "label": "studies", "to": "Scanning|Electron|Microscope: studies\u003e surface", "width": 1}, {"arrows": "to", "dashes": true, "from": "Scanning|Electron|Microscope", "label": "dimensions", "to": "Scanning|Electron|Microscope: dimensions\u003e 3", "width": 1}, {"arrows": "to", "dashes": true, "from": "Transmission|Electron|Microscope", "label": "studies", "to": "Transmission|Electron|Microscope: studies\u003e internal structure", "width": 1}, {"arrows": "to", "dashes": true, "from": "Transmission|Electron|Microscope", "label": "dimensions", "to": "Transmission|Electron|Microscope: dimensions\u003e 2", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cells", "to": "Cells\u003e Eukaryotic/ Prokaryotic", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cells", "to": "Cells: made of [DNA, Ribosomes, Cytoplasm, Cell Membrane]", "width": 1}, {"arrows": "to", "from": "Cells", "to": "Plant", "width": 1}, {"arrows": "to", "from": "Cells", "to": "Animal", "width": 1}, {"arrows": "to", "from": "Cells\u003e Eukaryotic/ Prokaryotic", "to": "Eukaryotic|Cells", "width": 1}, {"arrows": "to", "from": "Cells\u003e Eukaryotic/ Prokaryotic", "to": "Prokaryotic|Cells", "width": 1}, {"arrows": "to", "dashes": true, "from": "Eukaryotic|Cells", "label": "has ...", "to": "Nucleus", "width": 1}, {"arrows": "to", "dashes": true, "from": "Prokaryotic|Cells", "label": "has ...", "to": "Nucleoid Region", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cells: made of [DNA, Ribosomes, Cytoplasm, Cell Membrane]", "to": "DNA", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cells: made of [DNA, Ribosomes, Cytoplasm, Cell Membrane]", "to": "Ribosomes", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cells: made of [DNA, Ribosomes, Cytoplasm, Cell Membrane]", "to": "Cytoplasm", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cells: made of [DNA, Ribosomes, Cytoplasm, Cell Membrane]", "to": "Cell Membrane", "width": 1}, {"arrows": "to", "from": "Ribosomes", "to": "Free", "width": 1}, {"arrows": "to", "from": "Ribosomes", "to": "Bound", "width": 1}, {"arrows": "to", "dashes": true, "from": "Ribosomes", "label": "synthesize ...", "to": "Proteins", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cytoplasm", "to": "Cytoplasm: contains [Organelles, Cytosol] ", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cell Membrane", "label": "function", "to": "Cell Membrane: function\u003e control entry and exit of substances", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cell Membrane", "to": "Cell Membrane: made of [Phospholipids, Integral|Proteins, Peripheral|Proteins, Cholesterol]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nucleus", "to": "Nucleus: made of [Nuclear Envelope, Nucleolus, Nucleoplasm, Chromatin]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nucleus", "label": "function", "to": "Nucleus:function\u003econtrol cell activities", "width": 1}, {"arrows": "to", "from": "Organelles", "to": "Ribosomes", "width": 1}, {"arrows": "to", "from": "Organelles", "to": "ER", "width": 1}, {"arrows": "to", "from": "Organelles", "to": "Golgi Apparatus", "width": 1}, {"arrows": "to", "from": "Organelles", "to": "Lysosomes", "width": 1}, {"arrows": "to", "from": "Organelles", "to": "Mitochondria", "width": 1}, {"arrows": "to", "from": "Organelles", "to": "Chloroplasts", "width": 1}, {"arrows": "to", "from": "Organelles", "to": "Vacuoles", "width": 1}, {"arrows": "to", "from": "Organelles", "to": "Centrioles", "width": 1}, {"arrows": "to", "dashes": true, "from": "ER", "to": "ER\u003e Rough/ Smooth", "width": 1}, {"arrows": "to", "dashes": true, "from": "Golgi Apparatus", "to": "Golgi Apparatus: modifies, packages and redistributes [Proteins, Fats]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Golgi Apparatus", "label": "forms ...", "to": "Lysosomes", "width": 1}, {"arrows": "to", "dashes": true, "from": "Lysosomes", "label": "function", "to": "Lysosomes: function\u003e digest materials and worn-out cell parts", "width": 1}, {"arrows": "to", "dashes": true, "from": "Mitochondria", "to": "Mitochondria: site of [Aerobic|Respiration] and [ATP] production", "width": 1}, {"arrows": "to", "dashes": true, "from": "Chloroplasts", "to": "Chloroplasts: site of [Photosynthesis], contain [Chlorophyll, DNA, Ribosomes]", "width": 1}, {"arrows": "to", "from": "Vacuoles", "to": "Animal", "width": 1}, {"arrows": "to", "from": "Vacuoles", "to": "Plant", "width": 1}, {"arrows": "to", "dashes": true, "from": "Vacuoles", "label": "function", "to": "Vacuoles: function\u003e store food or waste", "width": 1}, {"arrows": "to", "dashes": true, "from": "Centrioles", "to": "Centrioles: organise [Spindle Fibres] during [Cell Division]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nucleus: made of [Nuclear Envelope, Nucleolus, Nucleoplasm, Chromatin]", "to": "Nuclear Envelope", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nucleus: made of [Nuclear Envelope, Nucleolus, Nucleoplasm, Chromatin]", "to": "Nucleolus", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nucleus: made of [Nuclear Envelope, Nucleolus, Nucleoplasm, Chromatin]", "to": "Nucleoplasm", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nucleus: made of [Nuclear Envelope, Nucleolus, Nucleoplasm, Chromatin]", "to": "Chromatin", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nuclear Envelope", "label": "controls transport in and out of ...", "to": "Nucleus", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nuclear Envelope", "label": "double membrane with ...", "to": "Nuclear Pores", "width": 1}, {"arrows": "to", "dashes": true, "from": "Nucleolus", "to": "Nucleolus: site of [rRNA] synthesis and [Ribosomes] assembly", "width": 1}, {"arrows": "to", "dashes": true, "from": "Chromatin", "to": "Chromatin: condenses into [Chromosomes] during [Cell Division]", "width": 1}, {"arrows": "", "dashes": true, "from": "Nucleolus: site of [rRNA] synthesis and [Ribosomes] assembly", "to": "rRNA", "width": 1}, {"arrows": "", "dashes": true, "from": "Nucleolus: site of [rRNA] synthesis and [Ribosomes] assembly", "to": "Ribosomes", "width": 1}, {"arrows": "to", "from": "RNA", "to": "mRNA", "width": 1}, {"arrows": "to", "from": "RNA", "to": "rRNA", "width": 1}, {"arrows": "", "dashes": true, "from": "Chromatin: condenses into [Chromosomes] during [Cell Division]", "to": "Chromosomes", "width": 1}, {"arrows": "", "dashes": true, "from": "Chromatin: condenses into [Chromosomes] during [Cell Division]", "to": "Cell Division", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cytoplasm: contains [Organelles, Cytosol] ", "to": "Organelles", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cytoplasm: contains [Organelles, Cytosol] ", "to": "Cytosol", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cytosol", "to": "Cytosol: contains [Dissolved Ions, Molecules, Enzymes]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cytosol: contains [Dissolved Ions, Molecules, Enzymes]", "to": "Dissolved Ions", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cytosol: contains [Dissolved Ions, Molecules, Enzymes]", "to": "Molecules", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cytosol: contains [Dissolved Ions, Molecules, Enzymes]", "to": "Enzymes", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cytoskeleton", "label": "function", "to": "Cytoskeleton: function\u003e provides structure, shape, movement", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cytoskeleton", "label": "network of ... filaments", "to": "Proteins", "width": 1}, {"arrows": "to", "dashes": true, "from": "Proteins", "to": "Proteins\u003e Integral/ Peripheral", "width": 1}, {"arrows": "to", "from": "Proteins\u003e Integral/ Peripheral", "to": "Integral|Proteins", "width": 1}, {"arrows": "to", "from": "Proteins\u003e Integral/ Peripheral", "to": "Peripheral|Proteins", "width": 1}, {"arrows": "to", "dashes": true, "from": "Integral|Proteins", "label": "location", "to": "Integral|Proteins: location\u003e in membrane", "width": 1}, {"arrows": "to", "from": "Integral|Proteins", "to": "Channels", "width": 1}, {"arrows": "to", "from": "Integral|Proteins", "to": "Pumps", "width": 1}, {"arrows": "to", "dashes": true, "from": "Peripheral|Proteins", "label": "location", "to": "Peripheral|Proteins: location\u003e on membrane", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cell Membrane: made of [Phospholipids, Integral|Proteins, Peripheral|Proteins, Cholesterol]", "to": "Phospholipids", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cell Membrane: made of [Phospholipids, Integral|Proteins, Peripheral|Proteins, Cholesterol]", "to": "Integral|Proteins", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cell Membrane: made of [Phospholipids, Integral|Proteins, Peripheral|Proteins, Cholesterol]", "to": "Peripheral|Proteins", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cell Membrane: made of [Phospholipids, Integral|Proteins, Peripheral|Proteins, Cholesterol]", "to": "Cholesterol", "width": 1}, {"arrows": "to", "from": "ER\u003e Rough/ Smooth", "to": "Rough|ER", "width": 1}, {"arrows": "to", "from": "ER\u003e Rough/ Smooth", "to": "Smooth|ER", "width": 1}, {"arrows": "to", "dashes": true, "from": "Rough|ER", "label": "modifies ...", "to": "Proteins", "width": 1}, {"arrows": "to", "dashes": true, "from": "Rough|ER", "label": "forms ...", "to": "Transport|Vesicles", "width": 1}, {"arrows": "to", "dashes": true, "from": "Rough|ER", "label": "has ...", "to": "Ribosomes", "width": 1}, {"arrows": "to", "dashes": true, "from": "Rough|ER", "label": "structure", "to": "Rough|ER: structure\u003e flattened sacs", "width": 1}, {"arrows": "to", "dashes": true, "from": "Smooth|ER", "label": "synthesizes ...", "to": "Fats", "width": 1}, {"arrows": "to", "dashes": true, "from": "Smooth|ER", "label": "function", "to": "Smooth|ER: function\u003e detoxifies", "width": 1}, {"arrows": "to", "dashes": true, "from": "Smooth|ER", "label": "stores ...", "to": "Calcium", "width": 1}, {"arrows": "to", "dashes": true, "from": "Smooth|ER", "label": "structure", "to": "Smooth|ER: structure\u003e tubular", "width": 1}, {"arrows": "to", "dashes": true, "from": "Golgi Apparatus: modifies, packages and redistributes [Proteins, Fats]", "to": "Proteins", "width": 1}, {"arrows": "to", "dashes": true, "from": "Golgi Apparatus: modifies, packages and redistributes [Proteins, Fats]", "to": "Fats", "width": 1}, {"arrows": "", "dashes": true, "from": "Mitochondria: site of [Aerobic|Respiration] and [ATP] production", "to": "Aerobic|Respiration", "width": 1}, {"arrows": "", "dashes": true, "from": "Mitochondria: site of [Aerobic|Respiration] and [ATP] production", "to": "ATP", "width": 1}, {"arrows": "to", "dashes": true, "from": "Vesicles", "to": "Vesicles\u003e Transport/ Secretory/ Endocytic", "width": 1}, {"arrows": "to", "from": "Vesicles", "to": "Lysosomes", "width": 1}, {"arrows": "to", "from": "Vesicles", "to": "Peroxisomes", "width": 1}, {"arrows": "to", "from": "Vesicles", "to": "Vacuoles", "width": 1}, {"arrows": "to", "from": "Vesicles\u003e Transport/ Secretory/ Endocytic", "to": "Transport|Vesicles", "width": 1}, {"arrows": "to", "from": "Vesicles\u003e Transport/ Secretory/ Endocytic", "to": "Secretory|Vesicles", "width": 1}, {"arrows": "to", "from": "Vesicles\u003e Transport/ Secretory/ Endocytic", "to": "Endocytic|Vesicles", "width": 1}, {"arrows": "to", "dashes": true, "from": "Peroxisomes", "label": "break down ...", "to": "Fatty Acids", "width": 1}, {"arrows": "to", "dashes": true, "from": "Peroxisomes", "label": "function", "to": "Peroxisomes: function\u003e detoxifies", "width": 1}, {"arrows": "to", "dashes": true, "from": "Plant|Vacuoles", "label": "function", "to": "Plant|Vacuoles: function\u003e maintain turgor pressure", "width": 1}, {"arrows": "to", "dashes": true, "from": "Plant|Cells", "to": "Plant|Cells: have [Plant|Vacuoles, Cell Wall, Chloroplasts]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Plant|Cells: have [Plant|Vacuoles, Cell Wall, Chloroplasts]", "to": "Plant|Vacuoles", "width": 1}, {"arrows": "to", "dashes": true, "from": "Plant|Cells: have [Plant|Vacuoles, Cell Wall, Chloroplasts]", "to": "Cell Wall", "width": 1}, {"arrows": "to", "dashes": true, "from": "Plant|Cells: have [Plant|Vacuoles, Cell Wall, Chloroplasts]", "to": "Chloroplasts", "width": 1}, {"arrows": "to", "dashes": true, "from": "Cell Wall", "label": "function", "to": "Cell Wall: function\u003e provide structural support", "width": 1}, {"arrows": "to", "dashes": true, "from": "Animal|Cells", "to": "Animal|Cells: have [Animal|Vacuoles, Centrioles]", "width": 1}, {"arrows": "to", "dashes": true, "from": "Animal|Cells: have [Animal|Vacuoles, Centrioles]", "to": "Animal|Vacuoles", "width": 1}, {"arrows": "to", "dashes": true, "from": "Animal|Cells: have [Animal|Vacuoles, Centrioles]", "to": "Centrioles", "width": 1}, {"arrows": "", "dashes": true, "from": "Centrioles: organise [Spindle Fibres] during [Cell Division]", "to": "Spindle Fibres", "width": 1}, {"arrows": "", "dashes": true, "from": "Centrioles: organise [Spindle Fibres] during [Cell Division]", "to": "Cell Division", "width": 1}, {"arrows": "", "dashes": true, "from": "Chloroplasts: site of [Photosynthesis], contain [Chlorophyll, DNA, Ribosomes]", "to": "Photosynthesis", "width": 1}, {"arrows": "", "dashes": true, "from": "Chloroplasts: site of [Photosynthesis], contain [Chlorophyll, DNA, Ribosomes]", "to": "Chlorophyll", "width": 1}, {"arrows": "", "dashes": true, "from": "Chloroplasts: site of [Photosynthesis], contain [Chlorophyll, DNA, Ribosomes]", "to": "DNA", "width": 1}, {"arrows": "", "dashes": true, "from": "Chloroplasts: site of [Photosynthesis], contain [Chlorophyll, DNA, Ribosomes]", "to": "Ribosomes", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+                      network.on("stabilizationProgress", function(params) {
+                          document.getElementById('loadingBar').removeAttribute("style");
+                          var maxWidth = 496;
+                          var minWidth = 20;
+                          var widthFactor = params.iterations/params.total;
+                          var width = Math.max(minWidth,maxWidth * widthFactor);
+                          document.getElementById('bar').style.width = width + 'px';
+                          document.getElementById('text').innerHTML = Math.round(widthFactor*100) + '%';
+                      });
+                      network.once("stabilizationIterationsDone", function() {
+                          document.getElementById('text').innerHTML = '100%';
+                          document.getElementById('bar').style.width = '496px';
+                          document.getElementById('loadingBar').style.opacity = 0;
+                          // really clean the dom element
+                          setTimeout(function () {document.getElementById('loadingBar').style.display = 'none';}, 500);
+                      });
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

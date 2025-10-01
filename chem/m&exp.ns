@@ -39,7 +39,7 @@ Dense|Gas> Oxygen, Carbon Dioxide, Chlorine, Hydrogen Chloride, Sulfur Dioxide
 Light|Gas> Hydrogen, Ammonia
 Gas: dried by [Drying Agents]
 Drying Agents> Sulfuric Acid, Calcium Oxide, Calcium Chloride
-Sulfuric Acid: Gases except [Ammonia] [bubbled]
-Calcium Oxide: used for [Ammonia]
+Gas: bubbled into [Sulfuric Acid] to dry
+Calcium Oxide: used to dry [Ammonia]
 
 
