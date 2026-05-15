@@ -1,0 +1,11 @@
+Metal,Extraction,Water,Steam,Dilute acid,Heat carbonate result,Oxygen
+Potassium,Electrolysis,Violently,Vigorously,Vigorously,,Readily
+Sodium,Electrolysis,Violently,Vigorously,Vigorously,,Readily
+Calcium,Electrolysis,Moderately,Vigorously,Violently,Oxide,Heated
+Magnesium,Electrolysis,Slowly,Violently,Violently,Oxide,Heated
+Aluminium,Electrolysis,,Violently,Violently,Oxide,Heated
+Zinc,Carbon,,Hot violently,Moderately,Oxide,Heated
+Iron,"Carbon, Hydrogen",,Hot slowly,Slowly,Oxide,Heated
+Lead,"Carbon, Hydrogen",,,Hot slowly,Oxide,Heated
+Copper,"Carbon, Hydrogen",,,,Oxide,Heated
+Silver,"Carbon, Hydrogen",,,,Metal,

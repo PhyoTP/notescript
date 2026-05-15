@@ -29,29 +29,37 @@ import os
 #     pass
 
 # acid = Node("Acid")
-filename="bio/"
 
-lines = []
 def load_file(name):
-    with open(name+".ns") as f:
-        text = f.read() 
+    actual_name = name
+    if not name.endswith(".ns"):
+        actual_name = name + ".ns"
+    with open(actual_name) as f:
+        text = f.read()
         return text.splitlines()
-if filename[-1] == "/":
-    for i in os.listdir(filename):
+def load_directory(name):
+    temp_lines = []
+    for i in os.listdir(name):
         if i.endswith(".ns"):
-            lines += load_file(filename+i[:-3])
-else:
-    lines += load_file(filename)
+            temp_lines += load_file(name+i[:-3])
+        elif os.path.isdir(os.path.join(name, i)):
+            temp_lines += load_directory(name+i+"/")
+    return temp_lines
 
-def make_graph():
-    
+def load_lines(filename):
+    if filename[-1] == "/":
+        return load_directory(filename)
+    else:
+        return load_file(filename)
+
+def make_graph(filename="./notes/"):
+    lines = load_lines(filename)
+
     G = nx.DiGraph()
     def add_node(name):
         short = name.split("|")[0].strip()
         G.add_node(name, label=short, shape="ellipse")
         return short
-
-
 
     for i in lines:
         if ":" in i:
@@ -63,7 +71,7 @@ def make_graph():
                 G.add_node(i, label=values[1], shape="box") # named property
                 G.add_edge(name, i, label=values[0], dashes=True)
             else:
-                values = re.findall(r"\[[^\]]+\]",value)
+                values = re.findall(r"\[[^]]+]",value)
                 if len(values) == 0:
                     G.add_node(i, label=value, shape="box") # property
                     G.add_edge(name, i, dashes=True) 
@@ -71,9 +79,9 @@ def make_graph():
                     values = values[0].split(",")
                     if len(values) == 1:
                         add_node(values[0][1:-1]) # one connection
-                        G.add_edge(name, values[0][1:-1], label="...".join(re.split(r"\[[^\]]+\]",value)), dashes=True)
+                        G.add_edge(name, values[0][1:-1], label="...".join(re.split(r"\[[^]]+]",value)), dashes=True)
                     else:
-                        G.add_node(i, label="...".join(re.split(r"\[[^\]]+\]",value)), shape="box")# list of connections
+                        G.add_node(i, label="...".join(re.split(r"\[[^]]+]",value)), shape="box")# list of connections
                         G.add_edge(name, i, dashes=True)
                         for j in values:
                             j = j.strip(" []")
@@ -116,12 +124,28 @@ def make_graph():
 
     net = Network(directed=True)
     net.from_nx(G)
-    net.show(filename+".html",notebook=False)
+    # net.show(filename+".html",notebook=False)
+    return net
 
-def test(shuffled=True):
-    if shuffled:
-        random.shuffle(lines)
-    for i in lines:
+def test(filename="./notes/",shuffle=True):
+    lines = load_lines(filename)
+    ordered_lines = []
+    if shuffle:
+        while lines:
+            index = random.randrange(len(lines))
+            def add_line(ind):
+                element = lines.pop(ind)
+                ordered_lines.append(element)
+                values = re.findall(r"\[([^]]+)]", element)
+                values.append(element.split(">")[0].split(":")[0].strip())
+                next_indices = [next_index for next_index, line in enumerate(lines) if line.startswith(tuple(values))]
+                if len(next_indices) != 0:
+                    add_line(random.choice(next_indices))
+            add_line(index)
+    else:
+        ordered_lines = lines
+
+    for i in ordered_lines:
         if ":" in i:
             name = i.split(":")[0].strip()
             value = i.split(":")[1].strip()
@@ -134,7 +158,7 @@ def test(shuffled=True):
                 else:
                     print(f"Wrong! The answer is {values[1].strip()}")
             else:
-                values = re.findall(r"\[[^\]]+\]",value)
+                values = re.findall(r"\[[^]]+]",value)
                 if len(values) == 0:
                     inp = input(f"What is {name}? ")
                     if inp.strip() == value.strip():
@@ -144,13 +168,13 @@ def test(shuffled=True):
                 elif len(values) == 1:
                     values = values[0].split(",")
                     if len(values) == 1:
-                        inp = input(f"{name} {re.sub(r'\[[^\]]+\]', '...', value)}? ")
+                        inp = input(f"{name} {re.sub(r'\[[^]]+]', '...', value)}? ")
                         if inp.strip() == values[0][1:-1].strip():
                             print("Correct!")
                         else:
                             print(f"Wrong! The answer is {values[0][1:-1]}")
                     else:
-                        inp = input(f"List {name} {re.sub(r'\[[^\]]+\]', '...', value)} (separate by commas): ")
+                        inp = input(f"List {name} {re.sub(r'\[[^]]+]', '...', value)} (separate by commas): ")
                         answers = [v.strip(" []") for v in values]
                         given = [v.strip() for v in inp.split(",")]
                         correct = True
@@ -211,4 +235,9 @@ def test(shuffled=True):
                 else:
                     print(f"Wrong! The answers are {', '.join(values)}")
                 
-test(shuffled=True)
+# test()
+# graph = make_graph()
+# graph.show(filename+".html",notebook=False)
+# st.iframe(make_graph())
+
+# print(len(lines))
